@@ -563,8 +563,14 @@ namespace PDFKeeper.Infrastructure.DataAccess.Oracle
                         command.Parameters.Add("doc_tax_year", documentDto.TaxYear);
                         command.Parameters.Add(
                             "doc_text_annotations",
-                            documentDto.TextAnnotations);
-                        command.Parameters.Add("doc_text", documentDto.Text);
+                            OracleDbType.Clob,
+                            documentDto.TextAnnotations,
+                            ParameterDirection.Input);
+                        command.Parameters.Add(
+                            "doc_text",
+                            OracleDbType.Clob,
+                            documentDto.Text,
+                            ParameterDirection.Input);
                         command.ExecuteNonQuery();
                     }
                 }
@@ -635,8 +641,14 @@ namespace PDFKeeper.Infrastructure.DataAccess.Oracle
                         command.Parameters.Add("doc_flag", documentDto.Flag);
                         command.Parameters.Add(
                             "doc_text_annotations",
-                            documentDto.TextAnnotations);
-                        command.Parameters.Add("doc_text", documentDto.Text);
+                            OracleDbType.Clob,
+                            documentDto.TextAnnotations,
+                            ParameterDirection.Input);
+                        command.Parameters.Add(
+                            "doc_text",
+                            OracleDbType.Clob,
+                            documentDto.Text,
+                            ParameterDirection.Input);
                         command.Parameters.Add("doc_id", documentDto.Id);
                         command.ExecuteNonQuery();
                     }
