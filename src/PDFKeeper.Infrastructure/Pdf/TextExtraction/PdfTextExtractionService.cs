@@ -78,17 +78,17 @@ namespace PDFKeeper.Infrastructure.Pdf.TextExtraction
             {
                 string text;
 
-                if (ocrImageDataPages && CheckForImageData(pdfPath))
+                if (ocrImageDataPages && CheckForImageData(pdfPagePath))
                 {
-                    text = pdfOcrTextExtractionStrategy.ExtractText(pdfPath);
+                    text = pdfOcrTextExtractionStrategy.ExtractText(pdfPagePath);
                 }
                 else
                 {
-                    text = pdfTextExtractionStrategy.ExtractText(pdfPath);
+                    text = pdfTextExtractionStrategy.ExtractText(pdfPagePath);
 
                     if (string.IsNullOrEmpty(text) || text.Trim().Length.Equals(0))
                     {
-                        text = pdfOcrTextExtractionStrategy.ExtractText(pdfPath);
+                        text = pdfOcrTextExtractionStrategy.ExtractText(pdfPagePath);
                     }
                 }
 
