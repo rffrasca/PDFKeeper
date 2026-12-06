@@ -23,6 +23,7 @@ using PDFKeeper.Core.Pdf.Interfaces.Splitter;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Linq;
 
 namespace PDFKeeper.Infrastructure.Pdf.Splitter
 {
@@ -49,8 +50,12 @@ namespace PDFKeeper.Infrastructure.Pdf.Splitter
             }
 
             var searchPattern = $"{Path.GetFileNameWithoutExtension(pdfPath)}_*.pdf";
+            var orderedSplitPdfPaths = Directory.GetFiles(destinationPath, searchPattern)
+                .OrderBy(path => int.Parse(Path.GetFileNameWithoutExtension(path)
+                .Split('_')
+                .Last()));
 
-            foreach (var splitPdfPath in Directory.GetFiles(destinationPath, searchPattern))
+            foreach (var splitPdfPath in orderedSplitPdfPaths)
             {
                 pdfPaths.Add(splitPdfPath);
             }
