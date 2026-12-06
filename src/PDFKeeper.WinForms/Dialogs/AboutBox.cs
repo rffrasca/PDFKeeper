@@ -18,12 +18,12 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Enums;
-using PDFKeeper.Core.Interfaces.HelpSystem;
+using PDFKeeper.Core.Presentation.Enums;
 using PDFKeeper.WinForms.Properties;
 using System.Diagnostics;
 using System.Reflection;
 using System.Windows.Forms;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
 
 namespace PDFKeeper.WinForms.Dialogs
 {

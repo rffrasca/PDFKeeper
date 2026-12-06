@@ -18,9 +18,9 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
 using PDFKeeper.Core.ViewModels;
-using PDFKeeper.WinForms.Commands;
+using PDFKeeper.WinForms.Bindings;
 using System;
 using System.IO;
 using System.Windows.Forms;
@@ -50,7 +50,6 @@ namespace PDFKeeper.WinForms.Views
             UploadProfilesViewModelBindingSource.DataSource = viewModel;
             HelpProvider.HelpNamespace = helpFileResolver.GetHelpFilePath();
             UploadProfilesFileSystemWatcher.Path = viewModel.UploadProfilesDirectoryPath;
-            viewModel.GetWindowHandle = () => Handle;
             SetTags();            
         }
 

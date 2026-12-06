@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{351315A3-5FB4-4812-A5A5-6B02B5DF8D4E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PDFKeeper.Infrastructure</RootNamespace>
+    <AssemblyName>PDFKeeper.Infrastructure</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\PDFKeeper.WinForms\bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CodeAnalysisRuleSet>PDFKeeper.Infrastructure.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\PDFKeeper.WinForms\bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CodeAnalysisRuleSet>PDFKeeper.Infrastructure.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\PDFKeeper.WinForms\bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+    <CodeAnalysisRuleSet>PDFKeeper.Infrastructure.ruleset</CodeAnalysisRuleSet>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\PDFKeeper.WinForms\bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+    <CodeAnalysisRuleSet>PDFKeeper.Infrastructure.ruleset</CodeAnalysisRuleSet>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.23.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\..\vendor\Oracle.ManagedDataAccess.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppSystem\AliasService.cs" />
+    <Compile Include="AppSystem\ApplicationFolders\ApplicationFolderCleaner.cs" />
+    <Compile Include="AppSystem\ApplicationFolders\ApplicationFolderExplorer.cs" />
+    <Compile Include="AppSystem\ApplicationFolders\ApplicationFolderManager.cs" />
+    <Compile Include="AppSystem\ApplicationInfoService.cs" />
+    <Compile Include="AppSystem\ApplicationPolicyService.cs" />
+    <Compile Include="AppSystem\ApplicationRegistryProvider.cs" />
+    <Compile Include="Common\Extensions\SizeExtensions.cs" />
+    <Compile Include="Common\Extensions\ZipFileExtensions.cs" />
+    <Compile Include="Common\NativeMethods.cs" />
+    <Compile Include="DataAccess\DbSessionManager.cs" />
+    <Compile Include="DataAccess\DocumentRepositoryBase.cs" />
+    <Compile Include="DataAccess\DocumentRepositoryFactory.cs" />
+    <Compile Include="DataAccess\Interfaces\IDbConnectionFactory.cs" />
+    <Compile Include="DataAccess\MySql\MySqlDbAvailabilityService.cs" />
+    <Compile Include="DataAccess\MySql\MySqlDbConnectionFactory.cs" />
+    <Compile Include="DataAccess\MySql\MySqlDocumentRepository.cs" />
+    <Compile Include="DataAccess\Oracle\OracleDbAvailabilityService.cs" />
+    <Compile Include="DataAccess\Oracle\OracleDbConnectionFactory.cs" />
+    <Compile Include="DataAccess\Oracle\OracleDocumentRepository.cs" />
+    <Compile Include="DataAccess\ServerDbAvailabilityServiceFactory.cs" />
+    <Compile Include="DataAccess\Sqlite\SqliteDbConnectionFactory.cs" />
+    <Compile Include="DataAccess\Sqlite\SqliteDbMaintenanceService.cs" />
+    <Compile Include="DataAccess\Sqlite\SqliteDbPathManager.cs" />
+    <Compile Include="DataAccess\Sqlite\SqliteDocumentRepository.cs" />
+    <Compile Include="DataAccess\SqlServer\SqlServerDbAvailabilityService.cs" />
+    <Compile Include="DataAccess\SqlServer\SqlServerDbConnectionFactory.cs" />
+    <Compile Include="DataAccess\SqlServer\SqlServerDocumentRepository.cs" />
+    <Compile Include="Pdf\Caching\PdfFileCache.cs" />
+    <Compile Include="Pdf\Caching\PdfMemoryCache.cs" />
+    <Compile Include="Pdf\DocumentExportService.cs" />
+    <Compile Include="Pdf\PdfAnnotationService.cs" />
+    <Compile Include="Pdf\PdfAttachmentService.cs" />
+    <Compile Include="Pdf\PdfImageService.cs" />
+    <Compile Include="Pdf\PdfListingService.cs" />
+    <Compile Include="Pdf\PdfMetadataService.cs" />
+    <Compile Include="Pdf\PdfPreviewService.cs" />
+    <Compile Include="Pdf\PdfSecurityService.cs" />
+    <Compile Include="Pdf\PdfViewerService.cs" />
+    <Compile Include="Pdf\Splitter\PdfSplitter.cs" />
+    <Compile Include="Pdf\Splitter\PdfSplitterService.cs" />
+    <Compile Include="Pdf\TextExtraction\PdfImageDetector.cs" />
+    <Compile Include="Pdf\TextExtraction\PdfOcrTextExtractionStrategy.cs" />
+    <Compile Include="Pdf\TextExtraction\PdfTextExtractionService.cs" />
+    <Compile Include="Pdf\TextExtraction\PdfTextExtractionStrategy.cs" />
+    <Compile Include="Presentation\ClipboardService.cs" />
+    <Compile Include="Presentation\DialogCenteringHook.cs" />
+    <Compile Include="Presentation\Dialogs\FileDialogService.cs" />
+    <Compile Include="Presentation\Dialogs\FolderBrowserDialogService.cs" />
+    <Compile Include="Presentation\Dialogs\MessageBoxService.cs" />
+    <Compile Include="Presentation\ExceptionHandler.cs" />
+    <Compile Include="Presentation\Help\HelpFileResolver.cs" />
+    <Compile Include="Presentation\Help\HelpViewer.cs" />
+    <Compile Include="Presentation\TextPrintingService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Serialization\JsonSerializer.cs" />
+    <Compile Include="Serialization\ObjectCloner.cs" />
+    <Compile Include="Serialization\XmlSerializer.cs" />
+    <Compile Include="SystemServices\ClipboardListener.cs" />
+    <Compile Include="SystemServices\DateTimeProvider.cs" />
+    <Compile Include="SystemServices\FileNameSanitizer.cs" />
+    <Compile Include="SystemServices\FileSystemService.cs" />
+    <Compile Include="SystemServices\KeyedServiceResolver.cs" />
+    <Compile Include="SystemServices\OneDriveService.cs" />
+    <Compile Include="SystemServices\PinnedBytes.cs" />
+    <Compile Include="SystemServices\ProcessService.cs" />
+    <Compile Include="SystemServices\SecureDataService.cs" />
+    <Compile Include="SystemServices\VirtualKeyService.cs" />
+    <Compile Include="Upload\PdfUploadService.cs" />
+    <Compile Include="Upload\PdfUploadStagingService.cs" />
+    <Compile Include="Upload\UploadFolderMaintenanceService.cs" />
+    <Compile Include="Upload\UploadFolderShortcutService.cs" />
+    <Compile Include="Upload\UploadProfileManager.cs" />
+    <Compile Include="Upload\UploadProfileTitleTokenResolver.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="itext">
+      <Version>9.6.0</Version>
+    </PackageReference>
+    <PackageReference Include="itext.bouncy-castle-adapter">
+      <Version>9.6.0</Version>
+    </PackageReference>
+    <PackageReference Include="itext.font-asian">
+      <Version>9.6.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers">
+      <Version>10.0.300</Version>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Data.SqlClient">
+      <Version>7.0.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory">
+      <Version>8.0.1</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts">
+      <Version>10.0.19041.1</Version>
+    </PackageReference>
+    <PackageReference Include="MySql.Data">
+      <Version>9.7.0</Version>
+    </PackageReference>
+    <PackageReference Include="SoftCircuits.FullTextSearchQuery">
+      <Version>2.3.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Data.SQLite.Core">
+      <Version>1.0.119</Version>
+    </PackageReference>
+    <PackageReference Include="System.Memory">
+      <Version>4.6.3</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\vendor\SumatraPDF-3.5.2-64.exe">
+      <Link>SumatraPDF-3.5.2-64.exe</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Config\ConnectionSettingManager.cmd">
+      <Link>ConnectionSettingManager.cmd</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Config\MySqlDatabaseSetup.sql">
+      <Link>MySqlDatabaseSetup.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Config\OracleDatabaseSchemaSetup.sql">
+      <Link>OracleDatabaseSchemaSetup.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Config\SqlServerDatabaseSetup.sql">
+      <Link>SqlServerDatabaseSetup.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Config\SumatraPDF-settings.txt">
+      <Link>SumatraPDF-settings.txt</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="..\Config\sumatrapdfrestrict.ini">
+      <Link>sumatrapdfrestrict.ini</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="PDFKeeper.Infrastructure.ruleset" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PDFKeeper.Core\PDFKeeper.Core.csproj">
+      <Project>{E9177B72-DCF6-41F3-BF6D-2218F1952730}</Project>
+      <Name>PDFKeeper.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>powershell.exe -ExecutionPolicy Bypass -file "..\..\..\..\Build\GetSumatraPDF.ps1"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

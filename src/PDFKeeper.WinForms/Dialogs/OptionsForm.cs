@@ -18,9 +18,10 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.DataAccess;
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Interfaces.Services;
+using PDFKeeper.Core.AppSystem.Interfaces;
+using PDFKeeper.Core.DataAccess.Enums;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
 using PDFKeeper.WinForms.Properties;
 using System;
 using System.Windows.Forms;
@@ -37,17 +38,22 @@ namespace PDFKeeper.WinForms.Dialogs
         /// <param name="aliasService">
         /// The <see cref="IAliasService"/> instance.
         /// </param>
+        /// <param name="dbSessionManager">
+        /// The <see cref="IDbSessionManager"/> instance.
+        /// </param>
         /// <param name="helpFileResolver">
         /// The <see cref="IHelpFileResolver"/> instance.
         /// </param>
-        public OptionsForm(IAliasService aliasService, IHelpFileResolver helpFileResolver)
+        public OptionsForm(
+            IAliasService aliasService,
+            IDbSessionManager dbSessionManager,
+            IHelpFileResolver helpFileResolver)
         {
             InitializeComponent();
             this.aliasService = aliasService;
             HelpProvider.HelpNamespace = helpFileResolver.GetHelpFilePath();
 
-            if (!DatabaseSession.PlatformName.Equals(
-                DatabaseSession.CompatiblePlatformName.Sqlite))
+            if (!dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
             {
                 ShowAllDocumentsOnStartupCheckBox.Visible = false;
                 CompactDatabaseAfterDeletingSelectedDocumentsCheckBox.Visible = false;

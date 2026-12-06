@@ -19,13 +19,19 @@
 // ****************************************************************************
 
 using Microsoft.Extensions.DependencyInjection;
-using PDFKeeper.Core.DataAccess;
-using PDFKeeper.Core.Enums;
-using PDFKeeper.Core.Helpers;
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Interfaces.Services;
-using PDFKeeper.Core.Interfaces.Storage;
-using PDFKeeper.Core.Services;
+using PDFKeeper.Core.AppSystem.Enums;
+using PDFKeeper.Core.AppSystem.Interfaces;
+using PDFKeeper.Core.AppSystem.Interfaces.ApplicationFolders;
+using PDFKeeper.Core.Common.Extensions;
+using PDFKeeper.Core.DataAccess.Enums;
+using PDFKeeper.Core.DataAccess.Exceptions;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Presentation.Enums;
+using PDFKeeper.Core.Presentation.Interfaces;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
+using PDFKeeper.Core.SystemServices.Interfaces;
+using PDFKeeper.Core.Upload.Interfaces;
 using PDFKeeper.WinForms.Composition;
 using PDFKeeper.WinForms.Properties;
 using PDFKeeper.WinForms.Views;
@@ -91,23 +97,25 @@ namespace PDFKeeper.WinForms
         {
             var applicationRegistryProvider = serviceProvider.GetRequiredService<
                 IApplicationRegistryProvider>();
+            var dbSessionManager = serviceProvider.GetRequiredService<IDbSessionManager>();
             var helpViewer = serviceProvider.GetRequiredService<IHelpViewer>();
-            var messageBoxService = serviceProvider.GetRequiredService<
-                IMessageBoxService>();
+            var localDbPathManager = serviceProvider.GetRequiredService<ILocalDbPathManager>();
+            var messageBoxService = serviceProvider.GetRequiredService<IMessageBoxService>();
+            var oneDriveService = serviceProvider.GetRequiredService<IOneDriveService>();
             UpgradeUserSettings();
 
             if (Settings.Default.DbManagementSystem.Length.Equals(0))
             {
-                var localDatabasePath = OneDriveHelper.ReadLocalDatabasePathIfapplicable();
-                if (!string.IsNullOrEmpty(localDatabasePath))
+                var localDbPath = oneDriveService.ReadLocalDbPathIfApplicable();
+
+                if (!string.IsNullOrEmpty(localDbPath))
                 {
-                    DatabaseSession.SetLocalDatabasePath(localDatabasePath);
+                    localDbPathManager.SetLocalDbPath(localDbPath);
                 }
 
-                if (File.Exists(DatabaseSession.GetLocalDatabasePath()))
+                if (File.Exists(localDbPathManager.GetLocalDbPath()))
                 {
-                    Settings.Default.DbManagementSystem = 
-                        DatabaseSession.CompatiblePlatformName.Sqlite.ToString();
+                    Settings.Default.DbManagementSystem = DbProviderType.Sqlite.ToString();
                 }
                 else
                 {
@@ -116,14 +124,13 @@ namespace PDFKeeper.WinForms
 
                     switch (choice)
                     {
-                        case 6:
-                            DatabaseSession.PlatformName =
-                                DatabaseSession.CompatiblePlatformName.Sqlite;
+                        case QuestionResult.Yes:
+                            dbSessionManager.DbProvider = DbProviderType.Sqlite;
                             
                             try
                             {
-                                DatabaseSession.SetLocalDatabasePath(
-                                    DatabaseSession.GetLocalDatabasePath());
+                                localDbPathManager.SetLocalDbPath(
+                                    localDbPathManager.GetLocalDbPath());
                             }
                             catch (DatabaseException ex)
                             {
@@ -132,44 +139,43 @@ namespace PDFKeeper.WinForms
                             }
                             
                             Settings.Default.DbManagementSystem =
-                                DatabaseSession.CompatiblePlatformName.Sqlite.ToString();
-                            var message = ResourceHelper.GetString(
-                                Resources.ResourceManager,
+                                DbProviderType.Sqlite.ToString();
+                            var message = Resources.ResourceManager.GetFormattedString(
                                 "DatabaseCreated",
-                                DatabaseSession.GetLocalDatabasePath());
+                                localDbPathManager.GetLocalDbPath());
                             messageBoxService.ShowMessage(message);
                             helpViewer.ShowHelp(HelpTopic.SetupSingleUserDatabase);
                             break;
-                        case 7:
+                        case QuestionResult.No:
                             messageBoxService.ShowMessage(Resources.MultiUserDatabaseSetup);
                             helpViewer.ShowHelp(HelpTopic.SetupMultiUserDatabase);
                             var choice2 = messageBoxService.ShowQuestion(
                                 Resources.ConnectingToOracle);
                             
-                            if (choice2.Equals(6))
+                            if (choice2 == QuestionResult.Yes)
                             {
                                 Settings.Default.DbManagementSystem =
-                                    DatabaseSession.CompatiblePlatformName.Oracle.ToString();
+                                    DbProviderType.Oracle.ToString();
                             }
                             else
                             {
                                 var choice3 = messageBoxService.ShowQuestion(
                                     Resources.ConnectingToSqlServer);
                             
-                                if (choice3.Equals(6))
+                                if (choice3 == QuestionResult.Yes)
                                 {
                                     Settings.Default.DbManagementSystem =
-                                        DatabaseSession.CompatiblePlatformName.SqlServer.ToString();
+                                        DbProviderType.SqlServer.ToString();
                                 }
                                 else
                                 {
                                     var choice4 = messageBoxService.ShowQuestion(
                                         Resources.ConnectingToMySql);
                                 
-                                    if (choice4.Equals(6))
+                                    if (choice4 == QuestionResult.Yes)
                                     {
-                                        Settings.Default.DbManagementSystem =
-                                            DatabaseSession.CompatiblePlatformName.MySql.ToString();
+                                        Settings.Default.DbManagementSystem = 
+                                            DbProviderType.MySql.ToString();
                                     }
                                     else
                                     {
@@ -179,14 +185,14 @@ namespace PDFKeeper.WinForms
                             }
 
                             break;
-                        case 2:
+                        case QuestionResult.Cancel:
                             return true;
                     }
                 }
             }
 
             if (!Settings.Default.DbManagementSystem.Equals(
-                DatabaseSession.CompatiblePlatformName.Sqlite.ToString(),
+                DbProviderType.Sqlite.ToString(),
                 StringComparison.Ordinal))
             {
                 using (var form = serviceProvider.GetRequiredService<LoginForm>())
@@ -199,14 +205,13 @@ namespace PDFKeeper.WinForms
             }
             else
             {
-                DatabaseSession.PlatformName = DatabaseSession.CompatiblePlatformName.Sqlite;
+                dbSessionManager.DbProvider = DbProviderType.Sqlite;
                 
                 try
                 {
-                    using (var repository = DatabaseSession.GetDocumentRepository())
-                    {
-                        repository.UpgradeDatabase();
-                    }
+                    var localDbMaintenanceService = serviceProvider.GetRequiredService<
+                        ILocalDbMaintenanceService>();
+                    localDbMaintenanceService.UpgradeDatabase();
                 }
                 catch (DatabaseException ex)
                 {
@@ -256,7 +261,7 @@ namespace PDFKeeper.WinForms
         }
 
         /// <summary>
-        /// Handles unhandled exceptions raised on non‑UI threads.
+        /// Handles unhandled exceptions raised commonly on non-UI threads.
         /// </summary>
         /// <param name="sender">
         /// The source of the unhandled exception event.

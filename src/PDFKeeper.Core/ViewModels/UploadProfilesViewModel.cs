@@ -19,20 +19,23 @@
 // ****************************************************************************
 
 using CommunityToolkit.Mvvm.Input;
-using PDFKeeper.Core.Enums;
-using PDFKeeper.Core.Helpers;
-using PDFKeeper.Core.Interfaces.Services;
-using PDFKeeper.Core.Interfaces.Storage;
+using PDFKeeper.Core.Presentation.Enums;
 using PDFKeeper.Core.Properties;
-using PDFKeeper.Core.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PDFKeeper.Core.AppSystem.Enums;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
+using PDFKeeper.Core.AppSystem.Interfaces.ApplicationFolders;
+using PDFKeeper.Core.Upload.Interfaces;
+using PDFKeeper.Core.Common.Extensions;
+using PDFKeeper.Core.SystemServices.Interfaces;
+using PDFKeeper.Core.ViewModels.Base;
 
 namespace PDFKeeper.Core.ViewModels
 {
     /// <summary>
-    /// View model for managing upload profiles, providing functionality to add, edit, and delete.
+    /// Represents the view model for managing upload profiles.
     /// </summary>
     [CLSCompliant(false)]
     public sealed class UploadProfilesViewModel : ViewModelBase
@@ -80,34 +83,68 @@ namespace PDFKeeper.Core.ViewModels
             GetUploadProfileNames();
         }
 
+        /// <summary>
+        /// Gets the command to retrieve the upload profile names.
+        /// </summary>
         public IRelayCommand GetUploadProfileNamesCommand { get; private set; }
+
+        /// <summary>
+        /// Gets the command to add a new upload profile.
+        /// </summary>
         public IRelayCommand AddUploadProfileCommand { get; private set; }
+
+        /// <summary>
+        /// Gets the command to edit the selected upload profile.
+        /// </summary>
         public IRelayCommand EditUploadProfileCommand { get; private set; }
+
+        /// <summary>
+        /// Gets the command to delete the selected upload profile.
+        /// </summary>
         public IRelayCommand DeleteUploadProfileCommand { get; private set; }
 
+        /// <summary>
+        /// Gets the directory path for storing upload profiles.
+        /// </summary>
         public string UploadProfilesDirectoryPath => 
             applicationFolderManager.GetOrCreateFolderPath(ApplicationFolder.UploadProfiles);
 
+        /// <summary>
+        /// Gets or sets the collection of upload profile names.
+        /// </summary>
         public IEnumerable<string> UploadProfileNames
         {
             get => uploadProfileNames;
             set => SetProperty(ref uploadProfileNames, value);
         }
 
+        /// <summary>
+        /// Gets or sets the name of the currently selected upload profile.
+        /// </summary>
         public string CurrentUploadProfileName { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the edit functionality is enabled.
+        /// </summary>
         public bool EditEnabled
         {
             get => editEnabled;
             set => SetProperty(ref editEnabled, value);
         }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the delete functionality is enabled.
+        /// </summary>
         public bool DeleteEnabled
         {
             get => deleteEnabled;
             set => SetProperty(ref deleteEnabled, value);
         }
 
+        /// <summary>
+        /// Initializes the commands for the view model, associating each command with its
+        /// corresponding action.
+        /// </summary>
         private void InitializeCommands()
         {
             GetUploadProfileNamesCommand = new RelayCommand(GetUploadProfileNames);
@@ -116,36 +153,39 @@ namespace PDFKeeper.Core.ViewModels
             DeleteUploadProfileCommand = new RelayCommand(DeleteUploadProfile);
         }
 
+        /// <summary>
+        /// Retrieves the upload profile names and updates the corresponding properties.
+        /// </summary>
         private void GetUploadProfileNames()
         {
-            UploadProfileNames = [.. uploadProfileManager.GetUploadProfileNames()];
-            if (UploadProfileNames.Any())
-            {
-                EditEnabled = true;
-                DeleteEnabled = true;
-            }
-            else
-            {
-                EditEnabled = false;
-                DeleteEnabled = false;
-            }
+            var items = uploadProfileManager.GetUploadProfileNames().ToList();
+            UploadProfileNames = items;
+            var hasProfiles = items.Count > 0;
+            EditEnabled = hasProfiles;
+            DeleteEnabled = hasProfiles;
         }
 
-        private void AddUploadProfile() => 
-            uploadProfileEditorDialogService.ShowDialog(GetWindowHandle.Invoke());
+        /// <summary>
+        /// Shows the dialog for adding a new upload profile.
+        /// </summary>
+        private void AddUploadProfile() => uploadProfileEditorDialogService.ShowDialog();
 
+        /// <summary>
+        /// Shows the dialog for editing the currently selected upload profile.
+        /// </summary>
         private void EditUploadProfile() => uploadProfileEditorDialogService.ShowDialog(
-            GetWindowHandle.Invoke(),
             CurrentUploadProfileName);
 
+        /// <summary>
+        /// Deletes the currently selected upload profile after confirming with the user.
+        /// </summary>
         private void DeleteUploadProfile()
         {
-            var message = ResourceHelper.GetString(
-                Resources.ResourceManager,
+            var message = Resources.ResourceManager.GetFormattedString(
                 "DeleteToRecycleBin",
                 CurrentUploadProfileName);
 
-            if (messageBoxService.ShowQuestion(GetWindowHandle.Invoke(), message) == 6)
+            if (messageBoxService.ShowQuestion(message) == QuestionResult.Yes)
             {
                 uploadProfileManager.DeleteUploadProfile(CurrentUploadProfileName);
             }

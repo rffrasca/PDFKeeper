@@ -1,4 +1,4 @@
-// ****************************************************************************
+﻿// ****************************************************************************
 // * PDFKeeper -- Open Source PDF Document Management
 // * Copyright (C) 2009-2026 Robert F. Frasca
 // *
@@ -18,11 +18,10 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // ****************************************************************************
 
-using System;
-using System.Reflection;
 using System.Resources;
-using System.Runtime.CompilerServices;
+using System.Reflection;
 using System.Runtime.InteropServices;
+using System;
 
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
@@ -32,7 +31,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Robert F. Frasca")]
 [assembly: AssemblyProduct("PDFKeeper")]
-[assembly: AssemblyCopyright("Copyright � 2009-2026 Robert F. Frasca")]
+[assembly: AssemblyCopyright("Copyright © 2009-2026 Robert F. Frasca")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -42,7 +41,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("2f3d6a07-a88a-4b91-a28d-3ccecc3486f9")]
+[assembly: Guid("e9177b72-dcf6-41f3-bf6d-2218f1952730")]
 
 // Version information for an assembly consists of the following four values:
 //
@@ -51,12 +50,8 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-// You can specify all the values or you can default the Build and Revision Numbers
-// by using the '*' as shown below:
-// [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("12.0.1.0")]
 [assembly: AssemblyFileVersion("12.0.1.0")]
+[assembly: NeutralResourcesLanguage("en-US")]
 
 [assembly: CLSCompliant(true)]
-[assembly: NeutralResourcesLanguage("en-US")]
-[assembly: InternalsVisibleTo("PDFKeeper")]

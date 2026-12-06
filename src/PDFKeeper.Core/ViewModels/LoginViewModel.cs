@@ -19,85 +19,112 @@
 // ****************************************************************************
 
 using CommunityToolkit.Mvvm.Input;
-using PDFKeeper.Core.DataAccess;
-using PDFKeeper.Core.DataAccess.Repository;
+using PDFKeeper.Core.DataAccess.Exceptions;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
 using PDFKeeper.Core.Properties;
-using PDFKeeper.Core.Services;
+using PDFKeeper.Core.SystemServices.Exceptions;
+using PDFKeeper.Core.ViewModels.Base;
 using System;
-using System.IO;
 using System.Security;
 
 namespace PDFKeeper.Core.ViewModels
 {
     /// <summary>
-    /// View model for managing the login process and related parameters.
+    /// Represents the view model for managing the login process.
     /// </summary>
     [CLSCompliant(false)]
     public sealed class LoginViewModel : ViewModelBase
     {
+        private readonly IDbSessionManager dbSessionManager;
         private readonly IMessageBoxService messageBoxService;
+        private readonly IServerDbAvailabilityServiceFactory serverDbAvailabilityServiceFactory;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="LoginViewModel"/> class.
         /// </summary>
+        /// <param name="dbSessionManager">
+        /// The <see cref="IDbSessionManager"/> instance.
+        /// </param>
         /// <param name="messageBoxService">
         /// The <see cref="IMessageBoxService"/> instance.
         /// </param>
-        public LoginViewModel(IMessageBoxService messageBoxService)
+        /// <param name="serverDbAvailabilityServiceFactory">
+        /// The <see cref="IServerDbAvailabilityServiceFactory"/> instance.
+        /// </param>
+        public LoginViewModel(
+            IDbSessionManager dbSessionManager,
+            IMessageBoxService messageBoxService,
+            IServerDbAvailabilityServiceFactory serverDbAvailabilityServiceFactory)
         {
+            this.dbSessionManager = dbSessionManager;
             this.messageBoxService = messageBoxService;
+            this.serverDbAvailabilityServiceFactory = serverDbAvailabilityServiceFactory;
             LoginCommand = new RelayCommand(Login);
         }
-
+        
+        /// <summary>
+        /// Gets the command to initiate the login process.
+        /// </summary>
         public IRelayCommand LoginCommand { get; }
+
+        /// <summary>
+        /// Gets or sets the username for the login process.
+        /// </summary>
         public string UserName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the password for the login process as a secure string.
+        /// </summary>
+        
         public SecureString Password { get; set; }
+        /// <summary>
+        /// Gets or sets the data source for the login process.
+        /// </summary>
+        
         public string DataSource { get; set; }
+
+        /// <summary>
+        /// Gets or sets the schema name for the login process.
+        /// </summary>
         public string SchemaName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the database management system for the login process.
+        /// </summary>
         public string DbManagementSystem { get; set; }
 
+        /// <summary>
+        /// Initiates the login process.
+        /// </summary>
         private void Login()
         {
             OnApplyPendingChanges?.Invoke();
             OnLongOperationStarted?.Invoke();
-            DatabaseSession.SetPlatformName(DbManagementSystem);
-            DatabaseSession.UserName = UserName;
-            DatabaseSession.Password = Password;
-            DatabaseSession.DataSource = DataSource;
-            DatabaseSession.SchemaName = SchemaName;
-            IDocumentRepository documentRepository = null;
+            dbSessionManager.SetDbProvider(DbManagementSystem);
+            dbSessionManager.UserName = UserName;
+            dbSessionManager.Password = Password;
+            dbSessionManager.DataSource = DataSource;
+            dbSessionManager.SchemaName = SchemaName;
 
             try
             {
-                using (documentRepository = DatabaseSession.GetDocumentRepository())
-                {
-                    documentRepository.TestConnection();
-                    OnCloseView?.Invoke();
-                }
+                serverDbAvailabilityServiceFactory.Create().VerifyConnection();
+                OnCloseView?.Invoke();
             }
             catch (ArgumentException ex)
             {
-                messageBoxService.ShowMessage(GetWindowHandle.Invoke(), ex.Message, true);
+                messageBoxService.ShowMessage(ex.Message, true);
                 OnResetView?.Invoke();
             }
             catch (DatabaseException ex)
             {
-                messageBoxService.ShowMessage(GetWindowHandle.Invoke(), ex.Message, true);
-
-                try
-                {
-                    documentRepository.ResetCredential();
-                }
-                catch (NotSupportedException) { }
-
+                messageBoxService.ShowMessage(ex.Message, true);
                 OnResetView?.Invoke();
             }
-            catch (FileNotFoundException)
+            catch (FileSystemException)
             {
-                messageBoxService.ShowMessage(
-                    GetWindowHandle.Invoke(),
-                    Resources.OracleOdpNetMissing,
-                    true);
+                messageBoxService.ShowMessage(Resources.OracleOdpNetMissing, true);
                 OnResetView?.Invoke();
             }
             finally

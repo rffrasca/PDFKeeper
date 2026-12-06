@@ -18,79 +18,85 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // ****************************************************************************
 
-using PDFKeeper.Core.DataAccess;
-using PDFKeeper.Core.Models;
-using PDFKeeper.Core.Services;
+using PDFKeeper.Core.DataAccess.Exceptions;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Documents.Enums;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
+using PDFKeeper.Core.ViewModels.Base;
 using System;
 using System.Collections.Generic;
 
 namespace PDFKeeper.Core.ViewModels
 {
     /// <summary>
-    /// View model for managing a list of column data.
+    /// Represents the view model for managing a list of column data.
     /// </summary>
     [CLSCompliant(false)]
     public sealed class ColumnDataListViewModel : ViewModelBase
     {
+        private readonly IColumnDataService columnDataService;
         private readonly IMessageBoxService messageBoxService;
-        private readonly ColumnName columnName;
+        private readonly ColumnDataField columnDataField;
         private IEnumerable<string> items;
-
-        /// <summary>
-        /// Column name data to list.
-        /// <para>
-        /// <see cref="Author"/>, <see cref="Subject"/>, and <see cref="Category"/> are from the
-        /// repository. <see cref="TaxYear"/> is a range of tax years starting with the last 25
-        /// years and 1 year into the future.
-        /// </para>
-        /// </summary>
-        public enum ColumnName { Author, Subject, Category, TaxYear }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnDataListViewModel"/> class.
         /// </summary>
+        /// <param name="columnDataService">
+        /// The <see cref="IColumnDataService"/> instance.
+        /// </param>
         /// <param name="messageBoxService">
-        /// A dialog service that displays messages.
+        /// The <see cref="IMessageBoxService"/> instance.
         /// </param>
-        /// <param name="columnName">
-        /// The name of the column to be managed by the view model.
+        /// <param name="columnDataField">
+        /// The name of the document attribute field for column data listing.
         /// </param>
-        public ColumnDataListViewModel(IMessageBoxService messageBoxService, ColumnName columnName)
+        public ColumnDataListViewModel(
+            IColumnDataService columnDataService,
+            IMessageBoxService messageBoxService,
+            ColumnDataField columnDataField)
         {
+            this.columnDataService = columnDataService;
             this.messageBoxService = messageBoxService;
-            this.columnName = columnName;
+            this.columnDataField = columnDataField;
             GetColumnData();
         }
         
+        /// <summary>
+        /// Gets or sets the collection of column data items.
+        /// </summary>
         public IEnumerable<string> Items
         {
             get => items;
             set => SetProperty(ref items, value);
         }
-
+        
+        /// <summary>
+        /// Retrieves the column data based on the specified column data field.
+        /// </summary>
         private void GetColumnData()
         {
             try
             {
-                switch (columnName)
+                switch (columnDataField)
                 {
-                    case ColumnName.Author:
-                        Items = ColumnData.GetAuthors(null, null, null);
+                    case ColumnDataField.Author:
+                        Items = columnDataService.GetAuthors(null, null, null);
                         break;
-                    case ColumnName.Subject:
-                        Items = ColumnData.GetSubjects(null, null, null);
+                    case ColumnDataField.Subject:
+                        Items = columnDataService.GetSubjects(null, null, null);
                         break;
-                    case ColumnName.Category:
-                        Items = ColumnData.GetCategories(null, null, null);
+                    case ColumnDataField.Category:
+                        Items = columnDataService.GetCategories(null, null, null);
                         break;
-                    case ColumnName.TaxYear:
-                        Items = ColumnData.GetRangeOfTaxYears();
+                    case ColumnDataField.TaxYear:
+                        Items = columnDataService.GetRangeOfTaxYears();
                         break;
                 }
             }
             catch (DatabaseException ex)
             {
-                messageBoxService.ShowMessage(GetWindowHandle.Invoke(), ex.Message, true);
+                messageBoxService.ShowMessage(ex.Message, true);
             }
         }
     }

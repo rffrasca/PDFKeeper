@@ -18,12 +18,12 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Models;
 using PDFKeeper.Core.ViewModels;
 using System;
 using System.ComponentModel;
 using System.Windows.Forms;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
+using PDFKeeper.Core.Documents.Models;
 
 namespace PDFKeeper.WinForms.Views
 {
@@ -76,7 +76,6 @@ namespace PDFKeeper.WinForms.Views
 
         private void SetActions()
         {
-            viewModel.GetWindowHandle = () => Handle;
             viewModel.OnApplyPendingChanges = AddPdfViewModelBindingSource.EndEdit;
             viewModel.OnResetBindings = () => AddPdfViewModelBindingSource.ResetBindings(false);
 

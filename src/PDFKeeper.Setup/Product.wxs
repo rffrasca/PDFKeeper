@@ -459,6 +459,12 @@
 					  Name="PDFKeeper.Core.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)PDFKeeper.Core.dll" />
 			</Component>
+			<Component Id="PDFKeeper.Infrastructure.dll"
+					  Guid="C2B0AB4B-3ED1-4833-AF79-66615E84F2F9">
+				<File Id="PDFKeeper.Infrastructure.dll"
+					  Name="PDFKeeper.Infrastructure.dll"
+					  Source="$(var.PDFKeeper.WinForms_TargetDir)PDFKeeper.Infrastructure.dll" />
+			</Component>
 			<Component Id="PDFKeeper.en_US.chm"
 					   Guid="df6a5fd4-7f93-4541-80ab-2018dc64d0b7">
 				<File Id="PDFKeeper.en_US.chm"

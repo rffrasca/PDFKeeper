@@ -18,7 +18,7 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
 using System;
 using System.Windows.Forms;
 

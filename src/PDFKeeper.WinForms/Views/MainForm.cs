@@ -18,34 +18,39 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.DataAccess;
-using PDFKeeper.Core.Enums;
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Interfaces.Services;
+using PDFKeeper.Core.AppSystem.Enums;
+using PDFKeeper.Core.DataAccess.Enums;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Pdf.Enums;
+using PDFKeeper.Core.Presentation.Enums;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
+using PDFKeeper.Core.SystemServices.Interfaces;
 using PDFKeeper.Core.ViewModels;
-using PDFKeeper.WinForms.Commands;
+using PDFKeeper.WinForms.Bindings;
 using PDFKeeper.WinForms.Dialogs;
-using PDFKeeper.WinForms.Extensions;
 using PDFKeeper.WinForms.Properties;
+using PDFKeeper.WinForms.Views.Extensions;
+using PDFKeeper.WinForms.Views.State;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
-using static PDFKeeper.Core.ViewModels.MainViewModel;
 
 namespace PDFKeeper.WinForms.Views
 {
     internal partial class MainForm : Form
     {
+        private readonly IDbSessionManager dbSessionManager;
         private readonly IHelpViewer helpViewer;
         private readonly IVirtualKeyService virtualKeyService;
         private readonly MainViewModel viewModel;
         private readonly FindDocumentsForm findDocumentsForm;
         private readonly UploadProfilesForm uploadProfilesForm;
-        private readonly DataGridViewSortProperties dataGridViewSortProperties;
-        private int dataGridViewScrollPosition;
         private readonly ProgressForm progressForm;
+        private readonly DataGridViewSortState dataGridViewSortState;
+        private int dataGridViewScrollPosition;        
 
         // Message that is sent when the contents of the clipboard have changed.
         private const int WM_CLIPBOARDUPDATE = 0x31D;
@@ -53,6 +58,9 @@ namespace PDFKeeper.WinForms.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="MainForm"/> class.
         /// </summary>
+        /// <param name="dbSessionManager">
+        /// The <see cref="IDbSessionManager"/> instance.
+        /// </param>
         /// <param name="helpFileResolver">
         /// The <see cref="IHelpFileResolver"/> instance.
         /// </param>
@@ -72,6 +80,7 @@ namespace PDFKeeper.WinForms.Views
         /// The <see cref="UploadProfilesForm"/> instance.
         /// </param>
         public MainForm(
+            IDbSessionManager dbSessionManager,
             IHelpFileResolver helpFileResolver,
             IHelpViewer helpViewer,
             IVirtualKeyService virtualKeyService,
@@ -80,13 +89,14 @@ namespace PDFKeeper.WinForms.Views
             UploadProfilesForm uploadProfilesForm)
         {
             InitializeComponent();
+            this.dbSessionManager = dbSessionManager;
             this.helpViewer = helpViewer;
             this.virtualKeyService = virtualKeyService;
             this.viewModel = viewModel;
             this.findDocumentsForm = findDocumentsForm;
             this.uploadProfilesForm = uploadProfilesForm;
             MainViewModelBindingSource.DataSource = viewModel;
-            dataGridViewSortProperties = new DataGridViewSortProperties();
+            dataGridViewSortState = new DataGridViewSortState();
             HelpProvider.HelpNamespace = helpFileResolver.GetHelpFilePath();
             progressForm = new ProgressForm();
             viewModel.PropertyChanged += ViewModel_PropertyChanged;
@@ -195,8 +205,6 @@ namespace PDFKeeper.WinForms.Views
                     Settings.Default.PreviewPixelDensity;
                 viewModel.OpenPdfWithDefaultApplication =
                     Settings.Default.ShowPdfWithDefaultApplication;
-                viewModel.ViewSize =
-                    Settings.Default.MainFormSize;
                 viewModel.ToolStripVisible =
                     Settings.Default.ToolBarVisible;
                 viewModel.StatusStripVisible =
@@ -273,98 +281,64 @@ namespace PDFKeeper.WinForms.Views
 
         private void SetTags()
         {
-            FileAddToolStripMenuItem.Tag =
-                viewModel.AddPdfCommand;
-            FileAddToolStripButton.Tag =
-                viewModel.AddPdfCommand;
-            FileOpenToolStripMenuItem.Tag =
-                viewModel.OpenPdfForEachSelectedDocumentCommand;
-            FileOpenToolStripButton.Tag =
-                viewModel.OpenPdfForEachSelectedDocumentCommand;
-            FileSaveToolStripMenuItem.Tag =
-                viewModel.SaveNotesCommand;
-            FileSaveToolStripButton.Tag =
-                viewModel.SaveNotesCommand;
-            FileSaveAsToolStripMenuItem.Tag =
-                viewModel.PdfOrTextSaveAsCommand;
-            FileBurstToolStripMenuItem.Tag =
-                viewModel.BurstCurrentDocumentPdfCommand;
-            FileBurstToolStripButton.Tag =
-                viewModel.BurstCurrentDocumentPdfCommand;
-            FileExtractAllAttachmentsToolStripMenuItem.Tag =
-                new FileExtractAllCommand(viewModel, PdfAttachmentType.Attachment);
-            FileExtractAllAttachmentsToolStripButton.Tag =
-                new FileExtractAllCommand(viewModel, PdfAttachmentType.Attachment);
-            FileExtractAllEmbeddedFilesToolStripMenuItem.Tag =
-                new FileExtractAllCommand(viewModel, PdfAttachmentType.EmbeddedFile);
-            FileExtractAllEmbeddedFilesToolStripButton.Tag =
-                new FileExtractAllCommand(viewModel, PdfAttachmentType.EmbeddedFile);
+            FileAddToolStripMenuItem.Tag = viewModel.AddPdfCommand;
+            FileAddToolStripButton.Tag = viewModel.AddPdfCommand;
+            FileOpenToolStripMenuItem.Tag = viewModel.OpenPdfForEachSelectedDocumentCommand;
+            FileOpenToolStripButton.Tag = viewModel.OpenPdfForEachSelectedDocumentCommand;
+            FileSaveToolStripMenuItem.Tag = viewModel.SaveNotesCommand;
+            FileSaveToolStripButton.Tag = viewModel.SaveNotesCommand;
+            FileSaveAsToolStripMenuItem.Tag = viewModel.PdfOrTextSaveAsCommand;
+            FileBurstToolStripMenuItem.Tag = viewModel.BurstCurrentDocumentPdfCommand;
+            FileBurstToolStripButton.Tag = viewModel.BurstCurrentDocumentPdfCommand;
+            FileExtractAllAttachmentsToolStripMenuItem.Tag = new CommandBinding(
+                viewModel.ExtractAllAttachedFromCurrentDocumentPdfCommand,
+                PdfAttachmentType.Attachment);
+            FileExtractAllAttachmentsToolStripButton.Tag = new CommandBinding(
+                viewModel.ExtractAllAttachedFromCurrentDocumentPdfCommand,
+                PdfAttachmentType.Attachment);
+            FileExtractAllEmbeddedFilesToolStripMenuItem.Tag = new CommandBinding(
+                viewModel.ExtractAllAttachedFromCurrentDocumentPdfCommand,
+                PdfAttachmentType.EmbeddedFile);
+            FileExtractAllEmbeddedFilesToolStripButton.Tag = new CommandBinding(
+                viewModel.ExtractAllAttachedFromCurrentDocumentPdfCommand,
+                PdfAttachmentType.EmbeddedFile);
             FileCopyPdfToClipboardToolStripMenuItem.Tag =
                 viewModel.CopyCurrentDocumentPdfToClipboardCommand;
             FileCopyPdfToClipboardToolStripButton.Tag =
                 viewModel.CopyCurrentDocumentPdfToClipboardCommand;
-            FilePrintToolStripMenuItem.Tag =
-                viewModel.PrintDocumentDataTextCommand;
-            FilePrintToolStripButton.Tag =
-                viewModel.PrintDocumentDataTextCommand;
+            FilePrintToolStripMenuItem.Tag = viewModel.PrintDocumentDataTextCommand;
+            FilePrintToolStripButton.Tag = viewModel.PrintDocumentDataTextCommand;
             FilePrintPreviewToolStripMenuItem.Tag =
                 viewModel.PrintDocumentDataTextWithPreviewCommand;
-            FileDatabaseNewToolStripMenuItem.Tag =
-                viewModel.AddLocalDatabaseCommand;
-            FileDatabaseNewToolStripButton.Tag =
-                viewModel.AddLocalDatabaseCommand;
-            FileDatabaseOpenToolStripMenuItem.Tag =
-                viewModel.OpenLocalDatabaseCommand;
-            FileDatabaseOpenToolStripButton.Tag =
-                viewModel.OpenLocalDatabaseCommand;
-            FileDatabaseMoveToolStripMenuItem.Tag =
-                viewModel.MoveLocalDatabaseCommand;
-            FileExportToolStripMenuItem.Tag =
-                viewModel.ExportEachSelectedDocumentCommand;
-            FileExitToolStripMenuItem.Tag =
-                viewModel.CloseCommand;
-            EditUndoToolStripMenuItem.Tag =
-                viewModel.UndoNotesCommand;
-            EditUndoToolStripButton.Tag =
-                viewModel.UndoNotesCommand;
-            EditCutToolStripMenuItem.Tag =
-                viewModel.CutNotesCommand;
-            EditCutToolStripButton.Tag =
-                viewModel.CutNotesCommand;
-            EditCopyToolStripMenuItem.Tag =
-                viewModel.CopyTextCommand;
-            EditCopyToolStripButton.Tag =
-                viewModel.CopyTextCommand;
-            EditPasteToolStripMenuItem.Tag =
-                viewModel.PasteNotesCommand;
-            EditPasteToolStripButton.Tag =
-                viewModel.PasteNotesCommand;
-            EditSelectAllToolStripMenuItem.Tag =
-                viewModel.SelectAllTextCommand;
-            EditRestoreToolStripMenuItem.Tag =
-                viewModel.RestoreNotesCommand;
-            EditRestoreToolStripButton.Tag =
-                viewModel.RestoreNotesCommand;
-            EditAppendDateTimeToolStripMenuItem.Tag =
-                viewModel.AppendDateTimeIntoNotesCommand;
-            EditAppendDateTimeToolStripButton.Tag =
-                viewModel.AppendDateTimeIntoNotesCommand;
-            EditAppendTextToolStripMenuItem.Tag =
-                viewModel.AppendTextFromFileIntoNotesCommand;
-            EditAppendTextToolStripButton.Tag =
-                viewModel.AppendTextFromFileIntoNotesCommand;
-            EditReplacePdfToolStripMenuItem.Tag =
-                viewModel.ReplaceCurrentDocumentPdfCommand;
+            FileDatabaseNewToolStripMenuItem.Tag = viewModel.AddLocalDatabaseCommand;
+            FileDatabaseNewToolStripButton.Tag = viewModel.AddLocalDatabaseCommand;
+            FileDatabaseOpenToolStripMenuItem.Tag = viewModel.OpenLocalDatabaseCommand;
+            FileDatabaseOpenToolStripButton.Tag = viewModel.OpenLocalDatabaseCommand;
+            FileDatabaseMoveToolStripMenuItem.Tag = viewModel.MoveLocalDatabaseCommand;
+            FileExportToolStripMenuItem.Tag = viewModel.ExportEachSelectedDocumentCommand;
+            FileExitToolStripMenuItem.Tag = viewModel.CloseCommand;
+            EditUndoToolStripMenuItem.Tag = viewModel.UndoNotesCommand;
+            EditUndoToolStripButton.Tag = viewModel.UndoNotesCommand;
+            EditCutToolStripMenuItem.Tag = viewModel.CutNotesCommand;
+            EditCutToolStripButton.Tag = viewModel.CutNotesCommand;
+            EditCopyToolStripMenuItem.Tag = viewModel.CopyTextCommand;
+            EditCopyToolStripButton.Tag = viewModel.CopyTextCommand;
+            EditPasteToolStripMenuItem.Tag = viewModel.PasteNotesCommand;
+            EditPasteToolStripButton.Tag = viewModel.PasteNotesCommand;
+            EditSelectAllToolStripMenuItem.Tag = viewModel.SelectAllTextCommand;
+            EditRestoreToolStripMenuItem.Tag = viewModel.RestoreNotesCommand;
+            EditRestoreToolStripButton.Tag = viewModel.RestoreNotesCommand;
+            EditAppendDateTimeToolStripMenuItem.Tag = viewModel.AppendDateTimeIntoNotesCommand;
+            EditAppendDateTimeToolStripButton.Tag = viewModel.AppendDateTimeIntoNotesCommand;
+            EditAppendTextToolStripMenuItem.Tag = viewModel.AppendTextFromFileIntoNotesCommand;
+            EditAppendTextToolStripButton.Tag = viewModel.AppendTextFromFileIntoNotesCommand;
+            EditReplacePdfToolStripMenuItem.Tag = viewModel.ReplaceCurrentDocumentPdfCommand;
             EditFlagDocumentToolStripMenuItem.Tag =
                 viewModel.UpdateCurrentDocumentFlagStateCommand;
-            DocumentsFindToolStripMenuItem.Tag =
-                viewModel.FindDocumentsCommand;
-            DocumentsFindToolStripButton.Tag =
-                viewModel.FindDocumentsCommand;
-            DocumentsSelectAllToolStripMenuItem.Tag =
-                viewModel.SelectAllDocumentsCommand;
-            DocumentsSelectNoneToolStripMenuItem.Tag =
-                viewModel.SelectNoDocumentsCommand;
+            DocumentsFindToolStripMenuItem.Tag = viewModel.FindDocumentsCommand;
+            DocumentsFindToolStripButton.Tag = viewModel.FindDocumentsCommand;
+            DocumentsSelectAllToolStripMenuItem.Tag = viewModel.SelectAllDocumentsCommand;
+            DocumentsSelectNoneToolStripMenuItem.Tag = viewModel.SelectNoDocumentsCommand;
             DocumentsSetTitleToolStripMenuItem.Tag =
                 viewModel.SetTitleOnEachSelectedDocumentCommand;
             DocumentsSetAuthorToolStripMenuItem.Tag =
@@ -377,40 +351,24 @@ namespace PDFKeeper.WinForms.Views
                 viewModel.SetTaxYearOnEachSelectedDocumentCommand;
             DocumentsSetDateTimeAddedToolStripMenuItem.Tag =
                 viewModel.SetDateTimeAddedOnEachSelectedDocumentCommand;
-            DocumentsDeleteToolStripMenuItem.Tag =
-                viewModel.DeleteEachSelectedDocumentCommand;
-            DocumentsDeleteToolStripButton.Tag =
-                viewModel.DeleteEachSelectedDocumentCommand;
+            DocumentsDeleteToolStripMenuItem.Tag = viewModel.DeleteEachSelectedDocumentCommand;
+            DocumentsDeleteToolStripButton.Tag = viewModel.DeleteEachSelectedDocumentCommand;
             ViewSetPreviewPixelDensityToolStripMenuItem.Tag =
                 viewModel.SetPreviewPixelDensityCommand;
-            ViewToolBarToolStripMenuItem.Tag =
-                viewModel.ToggleToolStripVisibleStateCommand;
-            ViewStatusBarToolStripMenuItem.Tag =
-                viewModel.ToggleStatusStripVisibleStateCommand;
-            ToolsOptionsToolStripMenuItem.Tag =
-                viewModel.ShowOptionsCommand;
-            ToolsOptionsToolStripButton.Tag =
-                viewModel.ShowOptionsCommand;
-            ToolsUploadProfilesToolStripMenuItem.Tag =
-                viewModel.ManageUploadProfilesCommand;
-            ToolsUploadProfilesToolStripButton.Tag =
-                viewModel.ManageUploadProfilesCommand;
-            HelpContentsToolStripMenuItem.Tag =
-                viewModel.ShowHelpCommand;
-            HelpContentsToolStripButton.Tag =
-                viewModel.ShowHelpCommand;
-            HelpAboutToolStripMenuItem.Tag =
-                viewModel.ShowAboutBoxCommand;
-            UpdateCheckTimer.Tag =
-                new UpdateCheckCommand();
-            CheckForFlaggedDocumentsTimer.Tag =
-                viewModel.CheckForFlaggedDocumentsCommand;
-            CheckForDocumentsListChangesTimer.Tag =
-                viewModel.CheckForDocumentsListChangesCommand;
-            UploadTimer.Tag =
-                viewModel.UploadPdfFilesCommand;
-            DocumentsListTimedRefreshTimer.Tag =
-                viewModel.SetDocumentsListHasChangesCommand;
+            ViewToolBarToolStripMenuItem.Tag = viewModel.ToggleToolStripVisibleStateCommand;
+            ViewStatusBarToolStripMenuItem.Tag = viewModel.ToggleStatusStripVisibleStateCommand;
+            ToolsOptionsToolStripMenuItem.Tag = viewModel.ShowOptionsCommand;
+            ToolsOptionsToolStripButton.Tag = viewModel.ShowOptionsCommand;
+            ToolsUploadProfilesToolStripMenuItem.Tag = viewModel.ManageUploadProfilesCommand;
+            ToolsUploadProfilesToolStripButton.Tag = viewModel.ManageUploadProfilesCommand;
+            HelpContentsToolStripMenuItem.Tag = viewModel.ShowHelpCommand;
+            HelpContentsToolStripButton.Tag = viewModel.ShowHelpCommand;
+            HelpAboutToolStripMenuItem.Tag = viewModel.ShowAboutBoxCommand;
+            UpdateCheckTimer.Tag = new CommandBinding(new UpdateCheckCommand(), null);
+            CheckForFlaggedDocumentsTimer.Tag = viewModel.CheckForFlaggedDocumentsCommand;
+            CheckForDocumentsListChangesTimer.Tag = viewModel.CheckForDocumentsListChangesCommand;
+            UploadTimer.Tag = viewModel.UploadPdfFilesCommand;
+            DocumentsListTimedRefreshTimer.Tag = viewModel.SetDocumentsListHasChangesCommand;
         }
 
         protected override void WndProc(ref Message m)
@@ -430,7 +388,25 @@ namespace PDFKeeper.WinForms.Views
 
         private void MainForm_DragEnter(object sender, DragEventArgs e)
         {
-            new MainFormDragEnterCommand(virtualKeyService, viewModel, e).Execute(null);
+            if (virtualKeyService.IsLeftButtonDown())
+            {
+                if (e.Data.GetDataPresent(DataFormats.FileDrop))
+                {
+                    var files = (string[])e.Data.GetData(DataFormats.FileDrop);
+                    if (files.Length.Equals(1) &&
+                        Path.GetExtension(files[0]).Equals(
+                            ".pdf",
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        var file = files[0];
+                        viewModel.AddPdfCommand.Execute(file);
+                    }
+                }
+            }
+            else
+            {
+                e.Effect = DragDropEffects.None;
+            }
         }
 
         private void MainForm_Resize(object sender, EventArgs e)
@@ -499,8 +475,8 @@ namespace PDFKeeper.WinForms.Views
                 DocumentsDataGridView.Columns[8].MinimumWidth = (int)Math.Round(
                     DocumentsDataGridView.Columns[8].FillWeight + 20f);
                 DocumentsDataGridView.Sort(
-                    DocumentsDataGridView.Columns[dataGridViewSortProperties.SortColumnIndex],
-                    dataGridViewSortProperties.SortDirection);
+                    DocumentsDataGridView.Columns[dataGridViewSortState.SortColumnIndex],
+                    dataGridViewSortState.SortDirection);
 
                 if (Settings.Default.SelectLastDocumentRow)
                 {
@@ -520,7 +496,17 @@ namespace PDFKeeper.WinForms.Views
 
         private void DocumentsDataGridView_MouseDown(object sender, MouseEventArgs e)
         {
-            new MainFormMouseDownCommand(this, viewModel, e).Execute(null);
+            if (e.Button.Equals(MouseButtons.Right))
+            {
+                var hitTest = DocumentsDataGridView.HitTest(e.X, e.Y);
+
+                if (hitTest.RowIndex >= 0)
+                {
+                    var rowIndex = DocumentsDataGridView.Rows[hitTest.RowIndex];
+                    rowIndex.Selected = true;
+                    viewModel.DoDragDropPdfForCurrentDocumentCommand.Execute(null);
+                }
+            }
         }
 
         private void DocumentsDataGridView_RowsAdded(object sender, DataGridViewRowsAddedEventArgs e)
@@ -551,38 +537,48 @@ namespace PDFKeeper.WinForms.Views
 
         private void DocumentsDataGridView_SelectionChanged(object sender, EventArgs e)
         {
-            new DocumentSelectionChangedCommand(this, viewModel).Execute(null);
+            viewModel.CurrentDocumentId = 0;    // No row is selected.
+
+            if (DocumentsDataGridView.SelectedRows.Count > 0)
+            {
+                viewModel.CurrentDocumentId = Convert.ToInt32(
+                    DocumentsDataGridView.SelectedRows[0].Cells[2].Value);
+            }
         }
 
         private void DocumentsDataGridView_Sorted(object sender, EventArgs e)
         {
-            dataGridViewSortProperties.SortedColumn = DocumentsDataGridView.SortedColumn;
-            dataGridViewSortProperties.SortOrder = DocumentsDataGridView.SortOrder;
+            dataGridViewSortState.SortedColumn = DocumentsDataGridView.SortedColumn;
+            dataGridViewSortState.SortOrder = DocumentsDataGridView.SortOrder;
         }
 
         private void TextBox_Enter(object sender, EventArgs e)
         {
-            new TextBoxEnterCommand((TextBox)sender, viewModel).Execute(null);
+            var textBox = (TextBox)sender;
+            SetTextBoxFocusedState(textBox, true);
+            viewModel.SetStateOnTextBoxEnterEventCommand.Execute(textBox.CanUndo);
         }
 
         private void TextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
-            new TextBoxSelectedTextCommand(this, viewModel, (TextBox)sender).Execute(null);
+            OnTextBoxSelectionChanged((TextBox)sender);
         }
 
         private void TextBox_MouseUp(object sender, MouseEventArgs e)
         {
-            new TextBoxSelectedTextCommand(this, viewModel, (TextBox)sender).Execute(null);
+            OnTextBoxSelectionChanged((TextBox)sender);
         }
 
         private void TextBox_Leave(object sender, EventArgs e)
         {
-            new TextBoxLeaveCommand((TextBox)sender, viewModel).Execute(null);
+            var textBox = (TextBox)sender;
+            SetTextBoxFocusedState(textBox, false);
+            viewModel.SetStateOnTextBoxLeaveEventCommand.Execute(null);
         }
 
         private void UploadRejectedImageLabel_Click(object sender, EventArgs e)
         {
-            viewModel.ExploreUploadRejectedFolderCommand.Execute(null);
+            viewModel.OpenUploadRejectedFolderCommand.Execute(null);
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -820,7 +816,7 @@ namespace PDFKeeper.WinForms.Views
 
                     break;
                 case nameof(viewModel.Documents):
-                    DocumentsDataGridView.DataSource = viewModel.Documents;
+                    DocumentsDataGridView.DataSource = viewModel.Documents.ToDataTable();
                     break;
                 case nameof(viewModel.CurrentDocumentId):
                     if (viewModel.CurrentDocumentId > 0)
@@ -896,14 +892,18 @@ namespace PDFKeeper.WinForms.Views
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            new FormClosingCommand(viewModel, e).Execute(null);
+            viewModel.BeforeViewClosingCommand.Execute(null);
+            e.Cancel = viewModel.CancelViewClosing;
+            viewModel.ViewClosingCommand.Execute(null);
         }
 
         /// <summary>
         /// Gets the <see cref="StartupAction"/> that needs to be performed.
         /// </summary>
-        /// <returns>The <see cref="StartupAction"/>.</returns>
-        private static StartupAction GetStartupAction()
+        /// <returns>
+        /// The <see cref="StartupAction"/>.
+        /// </returns>
+        private StartupAction GetStartupAction()
         {
             var startupAction = StartupAction.None;
 
@@ -912,8 +912,7 @@ namespace PDFKeeper.WinForms.Views
                 startupAction = StartupAction.FindFlaggedDocuments;
             }
             else if (Settings.Default.ShowAllDocumentsOnStartup &&
-                DatabaseSession.PlatformName.Equals(
-                    DatabaseSession.CompatiblePlatformName.Sqlite))
+                dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
             {
                 startupAction = StartupAction.ShowAllDocuments;
             }
@@ -922,10 +921,12 @@ namespace PDFKeeper.WinForms.Views
         }
 
         /// <summary>
-        /// Gets a <see cref="Collection{T}"/> of checked document ID's in
-        /// <see cref="MainForm.DocumentsDataGridView"/>. 
+        /// Gets a <see cref="Collection{T}"/> of checked document ID's in the
+        /// <see cref="DocumentsDataGridView"/>. 
         /// </summary>
-        /// <returns>The <see cref="Collection{T}"/> of checked document ID's.</returns>
+        /// <returns>
+        /// The <see cref="Collection{T}"/> of checked document ID's.
+        /// </returns>
         private Collection<int> GetCheckedDocumentIds()
         {
             var ids = new Collection<int>();
@@ -946,9 +947,11 @@ namespace PDFKeeper.WinForms.Views
         }
 
         /// <summary>
-        /// Gets the <see cref="TextBox"/> on <see cref="MainForm"/> with focus.
+        /// Gets the <see cref="TextBox"/> on  this form with focus.
         /// </summary>
-        /// <returns>The <see cref="TextBox"/> with focus.</returns>
+        /// <returns>
+        /// The <see cref="TextBox"/> instance with focus.
+        /// </returns>
         private TextBox GetTextBoxWithFocus()
         {
             TextBox result = null;
@@ -974,8 +977,68 @@ namespace PDFKeeper.WinForms.Views
         }
 
         /// <summary>
-        /// Updates the preview image in <see cref="PreviewPictureBox"/> with the
-        /// current preview from the view model.
+        /// Synchronizes the selected text of the specified <see cref="TextBox"/> with the 
+        /// <see cref="MainViewModel"/> and triggers the state command.
+        /// </summary>
+        /// <param name="textBox">
+        /// The <see cref="TextBox"/> instance whose selection changed.
+        /// </param>
+        private void OnTextBoxSelectionChanged(TextBox textBox)
+        {
+            if (textBox == NotesTextBox)
+            {
+                viewModel.SelectedNotes = NotesTextBox.SelectedText;
+            }
+            else if (textBox == KeywordsTextBox)
+            {
+                viewModel.SelectedKeywords = KeywordsTextBox.SelectedText;
+            }
+            else if (textBox == TextTextBox)
+            {
+                viewModel.SelectedText = TextTextBox.SelectedText;
+            }
+            else if (textBox == SearchTermSnippetsTextBox)
+            {
+                viewModel.SelectedSearchTermSnippets = SearchTermSnippetsTextBox.SelectedText;
+            }
+
+            viewModel.SetStateForTextBoxSelectedTextCommand.Execute(null);
+        }
+
+        /// <summary>
+        /// Sets the focused state for the specified <see cref="TextBox"/> in the
+        /// <see cref="MainViewModel"/>.
+        /// </summary>
+        /// <param name="textBox">
+        /// The <see cref="TextBox"/> instance whose focus state changed.
+        /// </param>
+        /// <param name="enabled">
+        /// <see langword="true"/> if the text box gained focus;
+        /// otherwise, <see langword="false"/>.
+        /// </param>
+        private void SetTextBoxFocusedState(TextBox textBox, bool enabled)
+        {
+            if (textBox == NotesTextBox)
+            {
+                viewModel.NotesFocused = enabled;
+            }                
+            else if (textBox == KeywordsTextBox)
+            {
+                viewModel.KeywordsFocused = enabled;
+            }            
+            else if (textBox == TextTextBox)
+            {
+                viewModel.TextFocused = enabled;
+            }            
+            else if (textBox == SearchTermSnippetsTextBox)
+            {
+                viewModel.SearchTermSnippetsFocused = enabled;
+            }            
+        }
+
+        /// <summary>
+        /// Updates the preview image in the <see cref="PreviewPictureBox"/> with the
+        /// current preview from <see cref="MainViewModel"/>.
         /// </summary>
         private void UpdatePreviewImage()
         {

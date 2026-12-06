@@ -18,17 +18,18 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Interfaces.Storage;
-using PDFKeeper.Core.Models;
-using PDFKeeper.Core.Rules;
-using PDFKeeper.Core.Rules.PdfMetadata;
-using PDFKeeper.Core.Services;
 using PDFKeeper.Core.ViewModels;
-using PDFKeeper.WinForms.Commands;
 using System;
 using System.ComponentModel;
 using System.Windows.Forms;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Pdf.Rules.Input;
+using PDFKeeper.Core.Validation.Interfaces;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
+using PDFKeeper.Core.Upload.Interfaces;
+using PDFKeeper.Core.SystemServices.Interfaces;
+using PDFKeeper.WinForms.Bindings;
 
 namespace PDFKeeper.WinForms.Views
 {
@@ -39,6 +40,12 @@ namespace PDFKeeper.WinForms.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="UploadProfileEditorForm"/> class.
         /// </summary>
+        /// <param name="columnDataService">
+        /// The <see cref="IColumnDataService"/> instance.
+        /// </param>
+        /// <param name="fileNameSanitizer">
+        /// The <see cref="IFileNameSanitizer"/> instance.
+        /// </param>
         /// <param name="helpFileResolver">
         /// The <see cref="IHelpFileResolver"/> instance.
         /// </param>
@@ -46,7 +53,7 @@ namespace PDFKeeper.WinForms.Views
         /// The <see cref="IMessageBoxService"/> instance.
         /// </param>
         /// <param name="pdfMetadataRule">
-        /// The <see cref="IRule{PdfMetadataRuleInput}"/> instance.
+        /// The <see cref="IValidationRule{PdfMetadataRuleInput}"/> instance.
         /// </param>
         /// <param name="uploadProfileManager">
         /// The <see cref="IUploadProfileManager"/> instance.
@@ -55,14 +62,18 @@ namespace PDFKeeper.WinForms.Views
         /// The Upload Profile name only when editing an existing upload profile.
         /// </param>
         public UploadProfileEditorForm(
+            IColumnDataService columnDataService,
+            IFileNameSanitizer fileNameSanitizer,
             IHelpFileResolver helpFileResolver,
             IMessageBoxService messageBoxService,
-            IRule<PdfMetadataRuleInput> pdfMetadataRule,
+            IValidationRule<PdfMetadataRuleInput> pdfMetadataRule,
             IUploadProfileManager uploadProfileManager,
             string uploadProfileName = null)
         {
             InitializeComponent();
             viewModel = new UploadProfileEditorViewModel(
+                columnDataService,
+                fileNameSanitizer,
                 messageBoxService,
                 pdfMetadataRule,
                 uploadProfileManager,
@@ -76,7 +87,6 @@ namespace PDFKeeper.WinForms.Views
 
         private void SetActions()
         {
-            viewModel.GetWindowHandle = () => Handle;
             viewModel.OnApplyPendingChanges = UploadProfileEditorViewModelBindingSource.EndEdit;
             viewModel.OnResetBindings = ()
                 => UploadProfileEditorViewModelBindingSource.ResetBindings(false);

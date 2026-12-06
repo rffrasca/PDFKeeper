@@ -19,39 +19,54 @@
 // ****************************************************************************
 
 using Microsoft.Extensions.DependencyInjection;
-using PDFKeeper.Core.Caching;
-using PDFKeeper.Core.Enums;
-using PDFKeeper.Core.HelpSystem;
-using PDFKeeper.Core.Interfaces.Caching;
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Interfaces.Navigation;
-using PDFKeeper.Core.Interfaces.Services;
-using PDFKeeper.Core.Interfaces.Services.Pdf;
-using PDFKeeper.Core.Interfaces.Services.Pdf.TextExtraction;
-using PDFKeeper.Core.Interfaces.Services.Security;
-using PDFKeeper.Core.Interfaces.Services.Upload;
-using PDFKeeper.Core.Interfaces.Storage;
-using PDFKeeper.Core.Models;
-using PDFKeeper.Core.Navigation;
-using PDFKeeper.Core.Rules;
-using PDFKeeper.Core.Rules.ExportPdfMetadata;
-using PDFKeeper.Core.Rules.PdfMetadata;
-using PDFKeeper.Core.Services;
-using PDFKeeper.Core.Services.Pdf;
-using PDFKeeper.Core.Services.Pdf.TextExtraction;
-using PDFKeeper.Core.Services.Security;
-using PDFKeeper.Core.Services.Upload;
-using PDFKeeper.Core.Storage;
+using PDFKeeper.Core.Presentation.Enums;
+using PDFKeeper.Core.AppSystem.Interfaces;
+using PDFKeeper.Core.Pdf.Rules;
+using PDFKeeper.Infrastructure.Upload;
 using PDFKeeper.Core.ViewModels;
-using PDFKeeper.WinForms.HelpSystem;
-using PDFKeeper.WinForms.Services;
+using PDFKeeper.Infrastructure.Pdf.Caching;
+using PDFKeeper.Infrastructure.Pdf.Splitter;
+using PDFKeeper.Infrastructure.Pdf.TextExtraction;
+using PDFKeeper.Infrastructure.AppSystem.ApplicationFolders;
+using PDFKeeper.Infrastructure.Serialization;
 using PDFKeeper.WinForms.Views;
 using System;
+using PDFKeeper.Core.Documents.Models;
+using PDFKeeper.Core.Documents.Interfaces;
+using PDFKeeper.Core.Documents.Rules;
+using PDFKeeper.Core.Pdf.Interfaces.Caching;
+using PDFKeeper.Core.Pdf.Interfaces;
+using PDFKeeper.Core.Pdf.Interfaces.TextExtraction;
+using PDFKeeper.Core.Pdf.Rules.Input;
+using PDFKeeper.Core.Validation.Interfaces;
+using PDFKeeper.Core.Documents.Enums;
+using PDFKeeper.Core.Presentation.Interfaces;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
+using PDFKeeper.Core.AppSystem.Interfaces.ApplicationFolders;
+using PDFKeeper.Core.Serialization.Interfaces;
+using PDFKeeper.Core.Upload.Interfaces;
+using PDFKeeper.Infrastructure.SystemServices;
+using PDFKeeper.Infrastructure.Presentation.Help;
+using PDFKeeper.Infrastructure.Presentation;
+using PDFKeeper.Infrastructure.Presentation.Dialogs;
+using PDFKeeper.Infrastructure.Pdf;
+using PDFKeeper.Core.Pdf.Interfaces.Splitter;
+using PDFKeeper.Infrastructure.AppSystem;
+using PDFKeeper.Core.SystemServices.Interfaces;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Infrastructure.DataAccess;
+using PDFKeeper.Core.Documents.Trackers;
+using PDFKeeper.Infrastructure.DataAccess.Sqlite;
+using PDFKeeper.Core.DataAccess.Services;
+using PDFKeeper.Core.Upload.Services;
+using PDFKeeper.WinForms.Dialogs.Services;
+using PDFKeeper.WinForms.Views.Services;
 
 namespace PDFKeeper.WinForms.Composition
 {
     /// <summary>
-    /// Builds the dependency injection container used by the application.
+    /// Provides methods to build the dependency injection container used by the application.
     /// </summary>
     internal static class CompositionRoot
     {
@@ -59,7 +74,9 @@ namespace PDFKeeper.WinForms.Composition
         /// Builds and returns an <see cref="IServiceProvider"/> containing services
         /// required by the application.
         /// </summary>
-        /// <returns>The service provider.</returns>
+        /// <returns>
+        /// The <see cref="IServiceProvider"/> instance.
+        /// </returns>
         internal static IServiceProvider BuildServiceProvider()
         {
             var services = new ServiceCollection();
@@ -71,111 +88,139 @@ namespace PDFKeeper.WinForms.Composition
         }
 
         /// <summary>
-        /// Adds singleton services to the collection.
+        /// Adds singleton services to the <see cref="IServiceCollection"/> instance.
         /// </summary>
-        /// <param name="services">The service collection to populate.</param>
-        internal static void AddSingletonServices(IServiceCollection services)
+        /// <param name="serviceCollection">
+        /// The <see cref="IServiceCollection"/> instance to populate.
+        /// </param>
+        private static void AddSingletonServices(IServiceCollection serviceCollection)
         {
-            services.AddSingleton<IAliasService, AliasService>();
-            services.AddSingleton<IApplicationFolderCleaner, ApplicationFolderCleaner>();
-            services.AddSingleton<IApplicationFolderExplorer, ApplicationFolderExplorer>();
-            services.AddSingleton<IApplicationFolderManager, ApplicationFolderManager>();
-            services.AddSingleton<IApplicationInfoService, ApplicationInfoService>();
-            services.AddSingleton<IApplicationPolicyService, ApplicationPolicyService>();
-            services.AddSingleton<IApplicationRegistryProvider, ApplicationRegistryProvider>();
-            services.AddSingleton<IClipboardService, ClipboardService>();
-            services.AddSingleton<IDocumentExportService, DocumentExportService>();
-            services.AddSingleton<IExceptionHandler, ExceptionHandler>();
-            services.AddSingleton<IRule<ExportPdfMetadataRuleInput>, ExportPdfMetadataRule>();
-            services.AddSingleton<IRule<FindDocumentsParam>, FindDocumentsParamRule>();
-            services.AddSingleton<IFolderBrowserDialogService, FolderBrowserDialogService>();
-            services.AddSingleton<IHelpFileResolver, HelpFileResolver>();
-            services.AddSingleton<IHelpViewer, HelpViewer>();
-            services.AddSingleton<IKeyedServiceResolver, KeyedServiceResolver>();
-            services.AddSingleton<IMessageBoxService, MessageBoxService>();
-            services.AddSingleton<IPdfAnnotationService, PdfAnnotationService>();
-            services.AddSingleton<IPdfAttachmentService, PdfAttachmentService>();
-            services.AddSingleton<IPdfFileCache, PdfFileCache>();
-            services.AddSingleton<IPdfImageService, PdfImageService>();
-            services.AddSingleton<IPdfListingService, PdfListingService>();
-            services.AddSingleton<IRule<PdfMetadataRuleInput>, PdfMetadataRule>();
-            services.AddSingleton<IPdfMetadataService, PdfMetadataService>();
-            services.AddSingleton<IPasswordDialogService, PdfOwnerPasswordDialogService>();
-            services.AddSingleton<IPdfPreviewService, PdfPreviewService>();
-            services.AddSingleton<IPdfSecurityService, PdfSecurityService>();
-            services.AddSingleton<IPdfSplitterService, PdfSplitterService>();
-            services.AddSingleton<IPdfTextExtractionService, PdfTextExtractionService>();
-            services.AddSingleton<IPdfUploadQueryService, PdfUploadQueryService>();
-            services.AddSingleton<IPdfUploadService, PdfUploadService>();
-            services.AddSingleton<IPdfUploadStagingService, PdfUploadStagingService>();
-            services.AddSingleton<IPdfViewerService, PdfViewerService>();
-            services.AddSingleton<IPrintDialogService, PrintDialogService>();
-            services.AddSingleton<IPrintPreviewDialogService, PrintPreviewDialogService>();
-            services.AddSingleton<IProcessService, ProcessService>();
-            services.AddSingleton<ISecureDataService, SecureDataService>();
-            services.AddSingleton<IUploadFolderMaintenanceService,
+            serviceCollection.AddSingleton<IAliasService, AliasService>();
+            serviceCollection.AddSingleton<IApplicationFolderCleaner, ApplicationFolderCleaner>();
+            serviceCollection.AddSingleton<
+                IApplicationFolderExplorer, ApplicationFolderExplorer>();
+            serviceCollection.AddSingleton<IApplicationFolderManager, ApplicationFolderManager>();
+            serviceCollection.AddSingleton<IApplicationInfoService, ApplicationInfoService>();
+            serviceCollection.AddSingleton<IApplicationPolicyService, ApplicationPolicyService>();
+            serviceCollection.AddSingleton<
+                IApplicationRegistryProvider, ApplicationRegistryProvider>();
+            serviceCollection.AddSingleton<IClipboardListener, ClipboardListener>();
+            serviceCollection.AddSingleton<IClipboardService, ClipboardService>();
+            serviceCollection.AddSingleton<IColumnDataService, ColumnDataService>();
+            serviceCollection.AddSingleton<IDbSessionManager, DbSessionManager>();
+            serviceCollection.AddSingleton<IDateTimeProvider, DateTimeProvider>();
+            serviceCollection.AddSingleton<IDocumentExportService, DocumentExportService>();
+            serviceCollection.AddSingleton<IDocumentListStateTracker, DocumentListStateTracker>();
+            serviceCollection.AddSingleton<
+                IDocumentRepositoryFactory, DocumentRepositoryFactory>();
+            serviceCollection.AddSingleton<IExceptionHandler, ExceptionHandler>();
+            serviceCollection.AddSingleton<
+                IValidationRule<ExportPdfMetadataRuleInput>, ExportPdfMetadataRule>();
+            serviceCollection.AddSingleton<IFileDialogService, FileDialogService>();
+            serviceCollection.AddSingleton<IFileNameSanitizer, FileNameSanitizer>();
+            serviceCollection.AddSingleton<IFileSystemService, FileSystemService>();
+            serviceCollection.AddSingleton<
+                IValidationRule<FindDocumentsParam>, FindDocumentsParamRule>();
+            serviceCollection.AddSingleton<
+                IFolderBrowserDialogService, FolderBrowserDialogService>();
+            serviceCollection.AddSingleton<IHelpFileResolver, HelpFileResolver>();
+            serviceCollection.AddSingleton<IHelpViewer, HelpViewer>();
+            serviceCollection.AddSingleton<IKeyedServiceResolver, KeyedServiceResolver>();
+            serviceCollection.AddSingleton<ILocalDbPathManager, SqliteDbPathManager>();
+            serviceCollection.AddSingleton<
+                ILocalDbMaintenanceService, SqliteDbMaintenanceService>();
+            serviceCollection.AddSingleton<IMessageBoxService, MessageBoxService>();
+            serviceCollection.AddSingleton<IObjectCloner, ObjectCloner>();
+            serviceCollection.AddSingleton<IOneDriveService, OneDriveService>();
+            serviceCollection.AddSingleton<IPdfAnnotationService, PdfAnnotationService>();
+            serviceCollection.AddSingleton<IPdfAttachmentService, PdfAttachmentService>();
+            serviceCollection.AddSingleton<IPdfFileCache, PdfFileCache>();
+            serviceCollection.AddSingleton<IPdfImageService, PdfImageService>();
+            serviceCollection.AddSingleton<IPdfListingService, PdfListingService>();
+            serviceCollection.AddSingleton<IPdfMemoryCache, PdfMemoryCache>();
+            serviceCollection.AddSingleton<
+                IValidationRule<PdfMetadataRuleInput>, PdfMetadataRule>();
+            serviceCollection.AddSingleton<IPdfMetadataService, PdfMetadataService>();
+            serviceCollection.AddSingleton<
+                IPasswordDialogService, PdfOwnerPasswordDialogService>();
+            serviceCollection.AddSingleton<IPdfPreviewService, PdfPreviewService>();
+            serviceCollection.AddSingleton<IPdfSecurityService, PdfSecurityService>();
+            serviceCollection.AddSingleton<IPdfSplitterService, PdfSplitterService>();
+            serviceCollection.AddSingleton<IPdfTextExtractionService, PdfTextExtractionService>();
+            serviceCollection.AddSingleton<IPdfUploadQueryService, PdfUploadQueryService>();
+            serviceCollection.AddSingleton<IPdfUploadService, PdfUploadService>();
+            serviceCollection.AddSingleton<IPdfUploadStagingService, PdfUploadStagingService>();
+            serviceCollection.AddSingleton<IPdfViewerService, PdfViewerService>();
+            serviceCollection.AddSingleton<IProcessService, ProcessService>();
+            serviceCollection.AddSingleton<ISecureDataService, SecureDataService>();
+            serviceCollection.AddSingleton<IServerDbAvailabilityServiceFactory,
+                ServerDbAvailabilityServiceFactory>();
+            serviceCollection.AddSingleton<IUploadFolderMaintenanceService,
                 UploadFolderMaintenanceService>();
-            services.AddSingleton<IUploadFolderShortcutService, UploadFolderShortcutService>();
-            services.AddSingleton<IUploadProfileManager, UploadProfileManager>();
-            services.AddSingleton<IVirtualKeyService, VirtualKeyService>();
-            services.AddSingleton<PdfTextExtractionStrategy>();
-            services.AddSingleton<PdfOcrTextExtractionStrategy>();
+            serviceCollection.AddSingleton<
+                IUploadFolderShortcutService, UploadFolderShortcutService>();
+            serviceCollection.AddSingleton<IUploadProfileManager, UploadProfileManager>();
+            serviceCollection.AddSingleton<IVirtualKeyService, VirtualKeyService>();
+            serviceCollection.AddSingleton<PdfTextExtractionStrategy>();
+            serviceCollection.AddSingleton<PdfOcrTextExtractionStrategy>();
         }
 
         /// <summary>
-        /// Adds keyed singleton services to the collection.
+        /// Adds keyed singleton services to the <see cref="IServiceCollection"/> instance.
         /// </summary>
-        /// <param name="services">The service collection to populate.</param>
-        internal static void AddKeyedSingletonServices(IServiceCollection services)
+        /// <param name="serviceCollection">
+        /// The <see cref="IServiceCollection"/> instance to populate.
+        /// </param>
+        private static void AddKeyedSingletonServices(IServiceCollection serviceCollection)
         {
-            services.AddKeyedSingleton<IDialogService, AboutBoxDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, AboutBoxDialogService>(
                 DialogServiceKey.AboutBox);
-            services.AddKeyedSingleton<IDialogService, AddPdfDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, AddPdfDialogService>(
                 DialogServiceKey.AddPdf);
-            services.AddKeyedSingleton<IDialogService, OptionsDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, OptionsDialogService>(
                 DialogServiceKey.Options);
-            services.AddKeyedSingleton<IDialogService, SetAuthorDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, SetAuthorDialogService>(
                 DialogServiceKey.SetAuthor);
-            services.AddKeyedSingleton<IDialogService, SetCategoryDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, SetCategoryDialogService>(
                 DialogServiceKey.SetCategory);
-            services.AddKeyedSingleton<IDialogService, SetDateTimeAddedDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, SetDateTimeAddedDialogService>(
                 DialogServiceKey.SetDateTimeAdded);
-            services.AddKeyedSingleton<IDialogService, SetPreviewPixelDensityDialogService>(
-                DialogServiceKey.SetPreviewPixelDensity);
-            services.AddKeyedSingleton<IDialogService, SetSubjectDialogService>(
+            serviceCollection.AddKeyedSingleton<
+                IDialogService,
+                SetPreviewPixelDensityDialogService>(DialogServiceKey.SetPreviewPixelDensity);
+            serviceCollection.AddKeyedSingleton<IDialogService, SetSubjectDialogService>(
                 DialogServiceKey.SetSubject);
-            services.AddKeyedSingleton<IDialogService, SetTaxYearDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, SetTaxYearDialogService>(
                 DialogServiceKey.SetTaxYear);
-            services.AddKeyedSingleton<IDialogService, SetTitleDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, SetTitleDialogService>(
                 DialogServiceKey.SetTitle);
-            services.AddKeyedSingleton<IDialogService, UploadProfileEditorDialogService>(
+            serviceCollection.AddKeyedSingleton<IDialogService, UploadProfileEditorDialogService>(
                 DialogServiceKey.UploadProfileEditor);
-            services.AddKeyedSingleton<IFileDialogService, OpenFileDialogService>(
-                FileDialogServiceKey.OpenFile);
-            services.AddKeyedSingleton<IFileDialogService, SaveFileDialogService>(
-                FileDialogServiceKey.SaveFile);
-            services.AddKeyedSingleton<IRule<string>, FilenameCharacterRule>(
+            serviceCollection.AddKeyedSingleton<IValidationRule<string>, FilenameCharacterRule>(
                 StringRuleKey.Filename);
-            services.AddKeyedSingleton<IRule<string>, NotesSizeRule>(
+            serviceCollection.AddKeyedSingleton<IValidationRule<string>, NotesSizeRule>(
                 StringRuleKey.Notes);
         }
 
         /// <summary>
-        /// Adds transient services to the collection.
+        /// Adds transient services to the <see cref="IServiceCollection"/> instance.
         /// </summary>
-        /// <param name="services">The service collection to populate.</param>
-        internal static void AddTransientServices(IServiceCollection services)
+        /// <param name="serviceCollection">
+        /// The <see cref="IServiceCollection"/> instance to populate.
+        /// </param>
+        private static void AddTransientServices(IServiceCollection serviceCollection)
         {
-            services.AddTransient<AddPdfForm>();
-            services.AddTransient<AddPdfViewModel>();
-            services.AddTransient<FindDocumentsForm>();
-            services.AddTransient<FindDocumentsViewModel>();
-            services.AddTransient<LoginForm>();
-            services.AddTransient<LoginViewModel>();
-            services.AddTransient<MainForm>();
-            services.AddTransient<MainViewModel>();
-            services.AddTransient<UploadProfilesForm>();
-            services.AddTransient<UploadProfilesViewModel>();
+            serviceCollection.AddTransient<AddPdfForm>();
+            serviceCollection.AddTransient<AddPdfViewModel>();
+            serviceCollection.AddTransient<FindDocumentsForm>();
+            serviceCollection.AddTransient<FindDocumentsViewModel>();
+            serviceCollection.AddTransient<LoginForm>();
+            serviceCollection.AddTransient<LoginViewModel>();
+            serviceCollection.AddTransient<MainForm>();
+            serviceCollection.AddTransient<MainViewModel>();
+            serviceCollection.AddTransient<UploadProfilesForm>();
+            serviceCollection.AddTransient<UploadProfilesViewModel>();
+            serviceCollection.AddTransient<ITextPrintingService, TextPrintingService>();
         }
     }
 }

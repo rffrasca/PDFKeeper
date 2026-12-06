@@ -18,7 +18,7 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
 using PDFKeeper.Core.ViewModels;
 using PDFKeeper.WinForms.Properties;
 using System;
@@ -49,7 +49,6 @@ namespace PDFKeeper.WinForms.Views
 
         private void SetActions()
         {
-            viewModel.GetWindowHandle = () => Handle;
             viewModel.OnLongOperationStarted = () => Cursor = Cursors.WaitCursor;
             viewModel.OnLongOperationFinished = () => Cursor = Cursors.Default;
 

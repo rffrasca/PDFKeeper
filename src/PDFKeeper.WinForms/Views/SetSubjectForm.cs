@@ -18,11 +18,13 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
-using PDFKeeper.Core.Services;
+using PDFKeeper.Core.DataAccess.Interfaces;
+using PDFKeeper.Core.Documents.Enums;
 using PDFKeeper.Core.ViewModels;
 using System;
 using System.Windows.Forms;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
+using PDFKeeper.Core.Presentation.Interfaces.Dialogs;
 
 namespace PDFKeeper.WinForms.Views
 {
@@ -31,6 +33,9 @@ namespace PDFKeeper.WinForms.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="SetSubjectForm"/> class.
         /// </summary>
+        /// <param name="columnDataService">
+        /// The <see cref="IColumnDataService"/> instance.
+        /// </param>
         /// <param name="helpFileResolver">
         /// The <see cref="IHelpFileResolver"/> instance.
         /// </param>
@@ -38,16 +43,17 @@ namespace PDFKeeper.WinForms.Views
         /// The <see cref="IMessageBoxService"/> instance.
         /// </param>
         public SetSubjectForm(
+            IColumnDataService columnDataService,
             IHelpFileResolver helpFileResolver,
             IMessageBoxService messageBoxService)
         {
             InitializeComponent();
             var viewModel = new ColumnDataListViewModel(
+                columnDataService,
                 messageBoxService,
-                ColumnDataListViewModel.ColumnName.Subject);
+                ColumnDataField.Subject);
             ColumnDataListViewModelBindingSource.DataSource = viewModel;
             HelpProvider.HelpNamespace = helpFileResolver.GetHelpFilePath();
-            viewModel.GetWindowHandle = () => Handle;
         }
 
         private void OK_Button_Click(object sender, EventArgs e)

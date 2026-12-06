@@ -18,9 +18,10 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using PDFKeeper.Core.Interfaces.HelpSystem;
+using PDFKeeper.Core.Documents.Enums;
+using PDFKeeper.Core.Presentation.Interfaces.Help;
 using PDFKeeper.Core.ViewModels;
-using PDFKeeper.WinForms.Commands;
+using PDFKeeper.WinForms.Bindings;
 using System;
 using System.ComponentModel;
 using System.Windows.Forms;
@@ -56,7 +57,6 @@ namespace PDFKeeper.WinForms.Views
 
         private void SetActions()
         {
-            viewModel.GetWindowHandle = () => Handle;
             viewModel.OnLongOperationStarted = () => Cursor = Cursors.WaitCursor;
             viewModel.OnLongOperationFinished = () => Cursor = Cursors.Default;
             viewModel.OnApplyPendingChanges = FindDocumentsViewModelBindingSource.EndEdit;
@@ -84,19 +84,19 @@ namespace PDFKeeper.WinForms.Views
             {
                 switch (viewModel.FindActionSelected)
                 {
-                    case FindDocumentsViewModel.FindAction.FindBySearchTerm:
+                    case FindDocumentsMode.FindBySearchTerm:
                         selectedRadioButtonOnOpen = FindBySearchTermRadioButton;
                         break;
-                    case FindDocumentsViewModel.FindAction.FindBySelections:
+                    case FindDocumentsMode.FindBySelections:
                         selectedRadioButtonOnOpen = FindBySelectionsRadioButton;
                         break;
-                    case FindDocumentsViewModel.FindAction.FindByDateAdded:
+                    case FindDocumentsMode.FindByDateAdded:
                         selectedRadioButtonOnOpen = FindByDateAddedRadioButton;
                         break;
-                    case FindDocumentsViewModel.FindAction.FindFlaggedDocuments:
+                    case FindDocumentsMode.FindFlaggedDocuments:
                         selectedRadioButtonOnOpen = FindFlaggedDocumentsRadioButton;
                         break;
-                    case FindDocumentsViewModel.FindAction.AllDocuments:
+                    case FindDocumentsMode.AllDocuments:
                         selectedRadioButtonOnOpen = AllDocumentsRadioButton;
                         break;
                 }
