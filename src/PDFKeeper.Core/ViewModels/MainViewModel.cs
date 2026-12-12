@@ -174,6 +174,9 @@ namespace PDFKeeper.Core.ViewModels
         private bool flagImageVisible;
         private bool uploadRejectedImageVisible;
         private DocumentDto currentDocument;
+        private int documentsListRefreshInterval;
+        private int documentsListRefreshIntervalMin;
+        private int documentsListRefreshIntervalMax;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MainViewModel"/> class.
@@ -328,7 +331,8 @@ namespace PDFKeeper.Core.ViewModels
             SetActions();
             checkedDocumentIds = new Collection<int>();
             InitializeCommands();
-            SetViewTitleText();            
+            SetViewTitleText();
+            InitializeDocumentsListRefresh();
         }
 
         /// <summary>
@@ -1794,6 +1798,16 @@ namespace PDFKeeper.Core.ViewModels
         }
 
         /// <summary>
+        /// Gets or sets the interval, in milliseconds, at which the documents list is refreshed
+        /// to check for changes.
+        /// </summary>
+        public int DocumentsListRefreshInterval
+        {
+            get => documentsListRefreshInterval;
+            set => SetProperty(ref documentsListRefreshInterval, value);
+        }
+
+        /// <summary>
         /// Resolves the keyed services required by the view model, retrieving instances of dialog
         /// services and validation rules using the <see cref="IKeyedServiceResolver"/>.
         /// </summary>
@@ -1962,6 +1976,36 @@ namespace PDFKeeper.Core.ViewModels
                 OnBeforeViewClosing);
             ViewClosingCommand = new RelayCommand(
                 OnViewClosing);
+        }
+
+        /// <summary>
+        /// Sets the view title text based on the application name and database full path name
+        /// when <see cref="IDbSessionManager.DbProvider"/> is <see cref="DbProviderType.Sqlite"/>.
+        /// </summary>
+        private void SetViewTitleText()
+        {
+            var appName = applicationInfo.ProductName;
+
+            if (dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
+            {
+                var databaseName = localDbPathManager.GetLocalDbPath();
+                ViewTitleText = $"{appName} - {databaseName}";
+            }
+            else
+            {
+                ViewTitleText = appName;
+            }
+        }
+
+        /// <summary>
+        /// Initializes the minimum and maximum intervals for refreshing the documents list, and
+        /// sets the refresh interval to the minimum value.
+        /// </summary>
+        private void InitializeDocumentsListRefresh()
+        {
+            documentsListRefreshIntervalMin = 10000;
+            documentsListRefreshIntervalMax = 60000;
+            DocumentsListRefreshInterval = documentsListRefreshIntervalMin;
         }
 
         /// <summary>
@@ -3422,6 +3466,13 @@ namespace PDFKeeper.Core.ViewModels
                         !selectCurrentDocument)
                     {
                         Documents = documents;
+                        DocumentsListRefreshInterval = documentsListRefreshIntervalMin;
+                    }
+                    else
+                    {
+                        DocumentsListRefreshInterval = Math.Min(
+                            documentsListRefreshIntervalMax,
+                            DocumentsListRefreshInterval + 10000);
                     }
                 }
                 catch (DatabaseException ex)
@@ -3653,26 +3704,7 @@ namespace PDFKeeper.Core.ViewModels
 
             return result;
         }
-
-        /// <summary>
-        /// Sets the view title text based on the application name and database full path name
-        /// when <see cref="IDbSessionManager.DbProvider"/> is <see cref="DbProviderType.Sqlite"/>.
-        /// </summary>
-        private void SetViewTitleText()
-        {
-            var appName = applicationInfo.ProductName;
-
-            if (dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
-            {
-                var databaseName = localDbPathManager.GetLocalDbPath();
-                ViewTitleText = $"{appName} - {databaseName}";
-            }
-            else
-            {
-                ViewTitleText = appName;
-            }
-        }
-
+        
         /// <summary>
         /// Waits for the upload to finish before allowing the view to close.
         /// </summary>

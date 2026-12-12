@@ -887,6 +887,10 @@ namespace PDFKeeper.WinForms.Views
                     UploadRejectedImageLabel.Visible = viewModel.UploadRejectedImageVisible;
                     Application.DoEvents();
                     break;
+                case nameof(viewModel.DocumentsListRefreshInterval):
+                    DocumentsListTimedRefreshTimer.Interval =
+                        viewModel.DocumentsListRefreshInterval;
+                    break;
             }
         }
 

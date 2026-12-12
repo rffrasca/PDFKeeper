@@ -1238,7 +1238,7 @@ namespace PDFKeeper.WinForms.Views
             // DocumentsListTimedRefreshTimer
             // 
             this.DocumentsListTimedRefreshTimer.Enabled = true;
-            this.DocumentsListTimedRefreshTimer.Interval = 60000;
+            this.DocumentsListTimedRefreshTimer.Interval = 10000;
             this.DocumentsListTimedRefreshTimer.Tick += new System.EventHandler(this.Timer_Tick);
             // 
             // CheckForDocumentsListChangesTimer
