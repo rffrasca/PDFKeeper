@@ -163,13 +163,13 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="itext">
-      <Version>9.6.0</Version>
+      <Version>9.8.1.1</Version>
     </PackageReference>
     <PackageReference Include="itext.bouncy-castle-adapter">
-      <Version>9.6.0</Version>
+      <Version>9.8.1.1</Version>
     </PackageReference>
     <PackageReference Include="itext.font-asian">
-      <Version>9.6.0</Version>
+      <Version>9.8.1.1</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers">
       <Version>10.0.300</Version>
