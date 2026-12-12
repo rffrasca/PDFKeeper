@@ -130,13 +130,13 @@ Microsoft.Data.SqlClient.SNI
     License: License, full text can be found at https://www.nuget.org/packages/Microsoft.Data.SqlClient.SNI/6.0.2/License
 
 Microsoft.Extensions.Caching.Abstractions
-    https://www.nuget.org/packages/Microsoft.Extensions.Caching.Abstractions/8.0.0
+    https://www.nuget.org/packages/Microsoft.Extensions.Caching.Abstractions/11.0.1
     Authors: Microsoft, aspnet, and dotnetframework
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
 
 Microsoft.Extensions.Caching.Memory
-    https://www.nuget.org/packages/Microsoft.Extensions.Caching.Memory/8.0.1
+    https://www.nuget.org/packages/Microsoft.Extensions.Caching.Memory/11.0.1
     Authors: Microsoft, aspnet, and dotnetframework
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
@@ -160,19 +160,19 @@ Microsoft.Extensions.Logging
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
 
 Microsoft.Extensions.Logging.Abstractions
-    https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/8.0.3
+    https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/11.0.1
     Authors: Microsoft, aspnet, and dotnetframework
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
 
 Microsoft.Extensions.Options
-    https://www.nuget.org/packages/Microsoft.Extensions.Options/8.0.2
+    https://www.nuget.org/packages/Microsoft.Extensions.Options/11.0.1
     Authors: Microsoft, aspnet, and dotnetframework
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
 
 Microsoft.Extensions.Primitives
-    https://www.nuget.org/packages/Microsoft.Extensions.Primitives/8.0.0
+    https://www.nuget.org/packages/Microsoft.Extensions.Primitives/11.0.1
     Authors: Microsoft, aspnet, and dotnetframework
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
@@ -272,7 +272,7 @@ Stub.System.Data.SQLite.Core.NetFramework
     License: Public Domain, full text can be found at https://www.sqlite.org/copyright.html
 
 System.Diagnostics.DiagnosticSource
-    https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/10.0.3
+    https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/11.0.1
     Authors: Microsoft and dotnetframework
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
