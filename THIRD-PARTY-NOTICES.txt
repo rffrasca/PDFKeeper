@@ -46,25 +46,25 @@ Google.Protobuf
     License: BSD-3-Clause License, full text can be found at https://github.com/protocolbuffers/protobuf/blob/main/LICENSE
 
 itext
-    https://www.nuget.org/packages/itext/9.8.1.1
+    https://www.nuget.org/packages/itext/9.8.2
     Authors: iText
     Copyright: Copyright (c) 1998-2026 Apryse Group NV
     License: AGPLv3 License, full text can be found at https://www.gnu.org/licenses/agpl.html
 
 itext.bouncy-castle-adapter
-    https://www.nuget.org/packages/itext.bouncy-castle-adapter/9.8.1.1
+    https://www.nuget.org/packages/itext.bouncy-castle-adapter/9.8.2
     Authors: iText
     Copyright: Copyright (c) 1998-2026 Apryse Group NV
     License: AGPLv3 License, full text can be found at https://www.gnu.org/licenses/agpl.html
 
 itext.commons
-    https://www.nuget.org/packages/itext.commons/9.8.1.1
+    https://www.nuget.org/packages/itext.commons/9.8.2
     Authors: iText
     Copyright: Copyright (c) 1998-2026 Apryse Group NV
     License: AGPLv3 License, full text can be found at https://www.gnu.org/licenses/agpl.html
 
 itext.font-asian
-    https://www.nuget.org/packages/itext.font-asian/9.8.1.1
+    https://www.nuget.org/packages/itext.font-asian/9.8.2
     Authors: iText
     Copyright: Copyright (c) 1998-2026 Apryse Group NV
     License: AGPLv3 License, full text can be found at https://www.gnu.org/licenses/agpl.html
