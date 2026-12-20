@@ -609,17 +609,21 @@ namespace PDFKeeper.Infrastructure.DataAccess.MySql
                         command.Parameters.AddWithValue("@doc_subject", documentDto.Subject);
                         command.Parameters.AddWithValue("@doc_keywords", documentDto.Keywords);
                         command.Parameters.AddWithValue("@doc_added", documentDto.Added);
-                        command.Parameters.AddWithValue("@doc_notes", documentDto.Notes);
+                        command.Parameters.Add(
+                            "@doc_notes",
+                            MySqlDbType.MediumText).Value = documentDto.Notes;
                         command.Parameters.Add(
                             "@doc_pdf",
                             MySqlDbType.Binary).Value = documentDto.Pdf;
                         command.Parameters.AddWithValue("@doc_category", documentDto.Category);
                         command.Parameters.AddWithValue("@doc_flag", documentDto.Flag);
                         command.Parameters.AddWithValue("@doc_tax_year", documentDto.TaxYear);
-                        command.Parameters.AddWithValue(
+                        command.Parameters.Add(
                             "@doc_text_annotations",
-                            documentDto.TextAnnotations);
-                        command.Parameters.AddWithValue("@doc_text", documentDto.Text);
+                            MySqlDbType.LongText).Value = documentDto.TextAnnotations;
+                        command.Parameters.Add(
+                            "@doc_text",
+                            MySqlDbType.LongText).Value = documentDto.Text;
                         command.ExecuteNonQuery();
                     }
                 }
@@ -672,7 +676,9 @@ namespace PDFKeeper.Infrastructure.DataAccess.MySql
                         command.Parameters.AddWithValue("doc_author", documentDto.Author);
                         command.Parameters.AddWithValue("doc_subject", documentDto.Subject);
                         command.Parameters.AddWithValue("doc_added", documentDto.Added);
-                        command.Parameters.AddWithValue("doc_notes", documentDto.Notes);
+                        command.Parameters.Add(
+                            "@doc_notes",
+                            MySqlDbType.MediumText).Value = documentDto.Notes;
 
                         if (updatePdf)
                         {
@@ -684,10 +690,12 @@ namespace PDFKeeper.Infrastructure.DataAccess.MySql
                         command.Parameters.AddWithValue("doc_category", documentDto.Category);
                         command.Parameters.AddWithValue("doc_tax_year", documentDto.TaxYear);
                         command.Parameters.AddWithValue("doc_flag", documentDto.Flag);
-                        command.Parameters.AddWithValue(
-                            "doc_text_annotations",
-                            documentDto.TextAnnotations);
-                        command.Parameters.AddWithValue("doc_text", documentDto.Text);
+                        command.Parameters.Add(
+                            "@doc_text_annotations",
+                            MySqlDbType.LongText).Value = documentDto.TextAnnotations;
+                        command.Parameters.Add(
+                            "@doc_text",
+                            MySqlDbType.LongText).Value = documentDto.Text;
                         command.Parameters.AddWithValue("doc_id", documentDto.Id);
                         command.ExecuteNonQuery();
                     }
