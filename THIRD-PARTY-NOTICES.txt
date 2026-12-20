@@ -228,9 +228,9 @@ Newtonsoft.Json
     License: MIT License, full text can be found at https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md
 
 SoftCircuits.FullTextSearchQuery
-    https://www.nuget.org/packages/SoftCircuits.FullTextSearchQuery/2.3.0
+    https://www.nuget.org/packages/SoftCircuits.FullTextSearchQuery/2.4.0
     Authors: SoftCircuits
-    Copyright: Copyright © 2019-2024 SoftCircuits
+    Copyright: Copyright © 2019-2026 SoftCircuits
     License: MIT License, full text can be found at https://github.com/SoftCircuits/FullTextSearchQuery/blob/master/License.txt
 
 Sumatra PDF 3.5.2
