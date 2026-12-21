@@ -18,12 +18,12 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // ****************************************************************************
 
-using Microsoft.Data.SqlClient;
 using PDFKeeper.Core.DataAccess.Exceptions;
 using PDFKeeper.Core.DataAccess.Interfaces;
 using PDFKeeper.Infrastructure.DataAccess.Interfaces;
 using System;
 using System.Data;
+using System.Data.SqlClient;
 
 namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
 {
@@ -59,7 +59,7 @@ namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
 
             var connectionStringBuilder = new SqlConnectionStringBuilder
             {
-                // Encrypt does not need to be set since the default value is Mandatory.
+                Encrypt = true,
                 DataSource = dbSessionManager.DataSource,
                 InitialCatalog = dbSessionManager.SchemaName,
                 ConnectTimeout = 60,

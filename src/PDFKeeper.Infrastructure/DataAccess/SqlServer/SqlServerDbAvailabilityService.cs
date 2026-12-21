@@ -18,11 +18,11 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // ****************************************************************************
 
-using Microsoft.Data.SqlClient;
 using PDFKeeper.Core.DataAccess.Exceptions;
 using PDFKeeper.Core.DataAccess.Interfaces;
 using PDFKeeper.Infrastructure.Properties;
 using System;
+using System.Data.SqlClient;
 
 namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
 {

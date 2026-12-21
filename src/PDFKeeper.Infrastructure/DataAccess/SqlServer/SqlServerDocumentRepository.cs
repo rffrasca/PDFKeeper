@@ -18,7 +18,6 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // ****************************************************************************
 
-using Microsoft.Data.SqlClient;
 using PDFKeeper.Core.DataAccess.Exceptions;
 using PDFKeeper.Core.DataAccess.Interfaces;
 using PDFKeeper.Core.Documents.Interfaces;
@@ -28,6 +27,7 @@ using SoftCircuits.FullTextSearchQuery;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Security.Cryptography;
 
 namespace PDFKeeper.Infrastructure.DataAccess.SqlServer

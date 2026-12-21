@@ -63,19 +63,6 @@
 			<ComponentGroupRef Id="ProductComponents" />
 			<ComponentRef Id="ApplicationDesktopShortcut" />
 			<ComponentRef Id="ApplicationStartMenuShortcut" />
-			<ComponentGroupRef Id="cs_files" />
-			<ComponentGroupRef Id="de_files" />
-			<ComponentGroupRef Id="es_files" />
-			<ComponentGroupRef Id="fr_files" />
-			<ComponentGroupRef Id="it_files" />
-			<ComponentGroupRef Id="ja_files" />
-			<ComponentGroupRef Id="ko_files" />
-			<ComponentGroupRef Id="pl_files" />
-			<ComponentGroupRef Id="pt_BR_files" />
-			<ComponentGroupRef Id="ru_files" />
-			<ComponentGroupRef Id="tr_files" />
-			<ComponentGroupRef Id="zh_Hans_files" />
-			<ComponentGroupRef Id="zh_Hant_files" />
 		</Feature>
 		
 		<Component Id="ApplicationDesktopShortcut"
@@ -116,19 +103,6 @@
         <StandardDirectory Id="StartMenuFolder" />
         <StandardDirectory Id="ProgramFiles64Folder">
 			<Directory Id="INSTALLFOLDER" Name="PDFKeeper">
-				<Directory Id="cs" Name="cs" />
-				<Directory Id="de" Name="de" />
-				<Directory Id="es" Name="es" />
-				<Directory Id="fr" Name="fr" />
-                <Directory Id="it" Name="it" />
-                <Directory Id="ja" Name="ja" />
-                <Directory Id="ko" Name="ko" />
-				<Directory Id="pl" Name="pl" />
-                <Directory Id="pt_BR" Name="pt-BR" />
-                <Directory Id="ru" Name="ru" />
-				<Directory Id="tr" Name="tr" />
-                <Directory Id="zh_Hans" Name="zh-Hans" />
-                <Directory Id="zh_Hant" Name="zh-Hant" />
 			</Directory>
 		</StandardDirectory>
 	</Fragment>
@@ -297,54 +271,6 @@
 					  Name="Microsoft.Bcl.AsyncInterfaces.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Bcl.AsyncInterfaces.dll" />
 			</Component>
-			<Component Id="Microsoft.Bcl.Cryptography.dll"
-					   Guid="e41f38fe-6222-4a0d-91d4-d05accf51fe2">
-				<File Id="Microsoft.Bcl.Cryptography.dll"
-					  Name="Microsoft.Bcl.Cryptography.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Bcl.Cryptography.dll" />
-			</Component>
-			<Component Id="Microsoft.Bcl.TimeProvider.dll"
-					   Guid="e41f38fe-6222-4a0d-91d4-d05accf51fe3">
-				<File Id="Microsoft.Bcl.TimeProvider.dll"
-					  Name="Microsoft.Bcl.TimeProvider.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Bcl.TimeProvider.dll" />
-			</Component>
-			<Component Id="Microsoft.Data.SqlClient.dll"
-					   Guid="02ac370c-6328-4d49-83be-a613408147ae">
-				<File Id="Microsoft.Data.SqlClient.dll"
-					  Name="Microsoft.Data.SqlClient.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Data.SqlClient.dll" />
-			</Component>
-			<Component Id="Microsoft.Data.SqlClient.Extensions.Abstractions.dll"
-					   Guid="e41f38fe-6222-4a0d-91d4-d05accf51fe4">
-				<File Id="Microsoft.Data.SqlClient.Extensions.Abstractions.dll"
-					  Name="Microsoft.Data.SqlClient.Extensions.Abstractions.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Data.SqlClient.Extensions.Abstractions.dll" />
-			</Component>
-			<Component Id="Microsoft.Data.SqlClient.Internal.Logging.dll"
-					   Guid="e41f38fe-6222-4a0d-91d4-d05accf51fe5">
-				<File Id="Microsoft.Data.SqlClient.Internal.Logging.dll"
-					  Name="Microsoft.Data.SqlClient.Internal.Logging.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Data.SqlClient.Internal.Logging.dll" />
-			</Component>
-			<Component Id="Microsoft.Data.SqlClient.SNI.arm64.dll"
-					   Guid="552184A4-1EED-4D9F-A202-BF79C4CDB55B">
-				<File Id="Microsoft.Data.SqlClient.SNI.arm64.dll"
-					  Name="Microsoft.Data.SqlClient.SNI.arm64.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Data.SqlClient.SNI.arm64.dll" />
-			</Component>
-			<Component Id="Microsoft.Data.SqlClient.SNI.x64.dll"
-					   Guid="A683E7C3-57DE-4F75-BD02-D4E4336A690E">
-				<File Id="Microsoft.Data.SqlClient.SNI.x64.dll"
-					  Name="Microsoft.Data.SqlClient.SNI.x64.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Data.SqlClient.SNI.x64.dll" />
-			</Component>
-			<Component Id="Microsoft.Data.SqlClient.SNI.x86.dll"
-					   Guid="3CA77D17-B433-4134-B09D-F7EC00ED4EA6">
-				<File Id="Microsoft.Data.SqlClient.SNI.x86.dll"
-					  Name="Microsoft.Data.SqlClient.SNI.x86.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Data.SqlClient.SNI.x86.dll" />
-			</Component>
 			<Component Id="Microsoft.Extensions.Caching.Abstractions.dll"
 					   Guid="c9e8f1a2-3b4c-4d5e-9f6a-7b8c9d0e1f2a">
 				<File Id="Microsoft.Extensions.Caching.Abstractions.dll"
@@ -392,42 +318,6 @@
 				<File Id="Microsoft.Extensions.Primitives.dll"
 					  Name="Microsoft.Extensions.Primitives.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.Extensions.Primitives.dll" />
-			</Component>
-			<Component Id="Microsoft.IdentityModel.Abstractions.dll"
-					   Guid="97dec213-caf9-4130-9038-06016375e95d">
-				<File Id="Microsoft.IdentityModel.Abstractions.dll"
-					  Name="Microsoft.IdentityModel.Abstractions.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.IdentityModel.Abstractions.dll" />
-			</Component>
-			<Component Id="Microsoft.IdentityModel.JsonWebTokens.dll"
-					   Guid="cfa6de79-0e53-4f55-b4f8-ba361d822da9">
-				<File Id="Microsoft.IdentityModel.JsonWebTokens.dll"
-					  Name="Microsoft.IdentityModel.JsonWebTokens.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.IdentityModel.JsonWebTokens.dll" />
-			</Component>
-			<Component Id="Microsoft.IdentityModel.Logging.dll"
-					   Guid="b9a4321d-20ef-46f1-ad7a-de1c25ec6095">
-				<File Id="Microsoft.IdentityModel.Logging.dll"
-					  Name="Microsoft.IdentityModel.Logging.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.IdentityModel.Logging.dll" />
-			</Component>
-			<Component Id="Microsoft.IdentityModel.Protocols.dll"
-					   Guid="de53a61a-f56d-43fd-a39c-3f27e32c474e">
-				<File Id="Microsoft.IdentityModel.Protocols.dll"
-					  Name="Microsoft.IdentityModel.Protocols.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.IdentityModel.Protocols.dll" />
-			</Component>
-			<Component Id="Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
-					   Guid="5be46f00-1a61-4db2-a6b0-61134a44750c">
-				<File Id="Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
-					  Name="Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.IdentityModel.Protocols.OpenIdConnect.dll" />
-			</Component>
-			<Component Id="Microsoft.IdentityModel.Tokens.dll"
-					   Guid="88785000-ef29-40e3-af50-6cd9b6279a19">
-				<File Id="Microsoft.IdentityModel.Tokens.dll"
-					  Name="Microsoft.IdentityModel.Tokens.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)Microsoft.IdentityModel.Tokens.dll" />
 			</Component>
 			<Component Id="MySql.Data.dll"
 					   Guid="851269ed-76fe-4ec2-81b4-64992a29f257">
@@ -549,12 +439,6 @@
 					  Name="System.Diagnostics.DiagnosticSource.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)System.Diagnostics.DiagnosticSource.dll" />
 			</Component>
-			<Component Id="System.IdentityModel.Tokens.Jwt.dll"
-					   Guid="494a90a7-06d5-4684-83cf-1f6583877418">
-				<File Id="System.IdentityModel.Tokens.Jwt.dll"
-					  Name="System.IdentityModel.Tokens.Jwt.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)System.IdentityModel.Tokens.Jwt.dll" />
-			</Component>
 			<Component Id="System.IO.Pipelines.dll"
 					   Guid="85fd88a4-cc47-4942-a394-7f40c668f57b">
 				<File Id="System.IO.Pipelines.dll"
@@ -585,12 +469,6 @@
 					  Name="System.Security.AccessControl.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)System.Security.AccessControl.dll" />
 			</Component>
-			<Component Id="System.Security.Cryptography.Pkcs.dll"
-					   Guid="a1b2c3d4-e5f6-7890-1234-56789abcdef0">
-				<File Id="System.Security.Cryptography.Pkcs.dll"
-					  Name="System.Security.Cryptography.Pkcs.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)System.Security.Cryptography.Pkcs.dll" />
-			</Component>
 			<Component Id="System.Security.Cryptography.Xml.dll"
 					   Guid="3f1e3b2a-5c4d-4f7e-8e2d-1c3b5f6a7b8c">
 				<File Id="System.Security.Cryptography.Xml.dll"
@@ -615,12 +493,6 @@
 					  Name="System.Text.Json.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)System.Text.Json.dll" />
 			</Component>
-			<Component Id="System.Threading.Channels.dll"
-					   Guid="9a8b7c6d-5e4f-3a2b-1c0d-9e8f7a6b5c4d">
-				<File Id="System.Threading.Channels.dll"
-					  Name="System.Threading.Channels.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)System.Threading.Channels.dll" />
-			</Component>
 			<Component Id="System.Threading.Tasks.Extensions.dll"
 					   Guid="e9b6ff88-f867-475c-97fa-f615b400ceb7">
 				<File Id="System.Threading.Tasks.Extensions.dll"
@@ -638,162 +510,6 @@
 				<File Id="ZstdSharp.dll"
 					  Name="ZstdSharp.dll"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)ZstdSharp.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-
-	<Fragment>
-		<ComponentGroup Id="cs_files"
-						Directory="cs">
-			<Component Id="cs_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="183A8D83-1C7A-44B4-BD1A-B7F6A903FA5B">
-				<File Id="cs_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)cs\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-
-	<Fragment>
-		<ComponentGroup Id="de_files"
-						Directory="de">
-			<Component Id="de_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="14fa5943-3160-440d-8a53-a43d8a43318f">
-				<File Id="de_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)de\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-  
-	<Fragment>
-		<ComponentGroup Id="es_files"
-						Directory="es">
-			<Component Id="es_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="c3b106c4-cbeb-4549-aec3-c5b240cc7e2b">
-				<File Id="es_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)es\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-  
-	<Fragment>
-		<ComponentGroup Id="fr_files"
-						Directory="fr">
-			<Component Id="fr_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="6443a4f6-e18c-438e-9f95-3d0a756bc446">
-				<File Id="fr_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)fr\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="it_files"
-						Directory="it">
-			<Component Id="it_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="a7661793-8269-4dd1-8b16-e906615b2cf1">
-				<File Id="it_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)it\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="ja_files"
-						Directory="ja">
-			<Component Id="ja_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="20fcd5aa-4c0e-4dbc-bbf2-56bfb8790f7b">
-				<File Id="ja_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)ja\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="ko_files" 
-						Directory="ko">
-			<Component Id="ko_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="1eb4bc0e-3b0c-43fa-8f3a-357bd2f1b98a">
-				<File Id="ko_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)ko\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-
-	<Fragment>
-		<ComponentGroup Id="pl_files"
-						Directory="pl">
-			<Component Id="pl_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="C5685FE8-0E44-438C-942D-F77F18FFB21D">
-				<File Id="pl_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)pl\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="pt_BR_files"
-						Directory="pt_BR">
-			<Component Id="pt_BR_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="d69b242c-2043-4f78-8ded-b725da7180d5">
-				<File Id="pt_BR_Microsoft.Data.SqlClient.resources.dll" 
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)pt-BR\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="ru_files"
-						Directory="ru">
-			<Component Id="ru_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="edaa9342-20b0-4569-9d6d-246f9f064823">
-				<File Id="ru_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)ru\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-
-	<Fragment>
-		<ComponentGroup Id="tr_files"
-						Directory="tr">
-			<Component Id="tr_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="317D4B95-DB7C-4C05-A91B-632173F7FF8D">
-				<File Id="tr_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)tr\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="zh_Hans_files"
-						Directory="zh_Hans">
-			<Component Id="zh_Hans_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="a9cedf58-5773-40fd-9c5c-c29a64d02ea7">
-				<File Id="zh_Hans_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)zh-Hans\Microsoft.Data.SqlClient.resources.dll" />
-			</Component>
-		</ComponentGroup>
-	</Fragment>
-	
-	<Fragment>
-		<ComponentGroup Id="zh_Hant_files"
-						Directory="zh_Hant">
-			<Component Id="zh_Hant_Microsoft.Data.SqlClient.resources.dll"
-					   Guid="4cfe0734-1e6a-40d3-94f7-d24f1c835e84">
-				<File Id="zh_Hant_Microsoft.Data.SqlClient.resources.dll"
-					  Name="Microsoft.Data.SqlClient.resources.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)zh-Hant\Microsoft.Data.SqlClient.resources.dll" />
 			</Component>
 		</ComponentGroup>
 	</Fragment>

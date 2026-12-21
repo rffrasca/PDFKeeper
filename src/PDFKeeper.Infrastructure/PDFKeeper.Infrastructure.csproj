@@ -176,9 +176,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Data.SqlClient">
-      <Version>7.0.1</Version>
-    </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Caching.Memory">
       <Version>11.0.1</Version>
     </PackageReference>
@@ -196,6 +193,9 @@
     </PackageReference>
     <PackageReference Include="System.Memory">
       <Version>4.6.3</Version>
+    </PackageReference>
+    <PackageReference Include="System.Text.Json">
+      <Version>11.0.1</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
