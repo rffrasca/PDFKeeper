@@ -634,17 +634,25 @@ namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
                         command.Parameters.AddWithValue("@doc_subject", documentDto.Subject);
                         command.Parameters.AddWithValue("@doc_keywords", documentDto.Keywords);
                         command.Parameters.AddWithValue("@doc_added", documentDto.Added);
-                        command.Parameters.AddWithValue("@doc_notes", documentDto.Notes);
-                        command.Parameters.AddWithValue(
+                        command.Parameters.Add(
+                            "@doc_notes",
+                            SqlDbType.NVarChar,
+                            -1).Value = documentDto.Notes;
+                        command.Parameters.Add(
                             "@doc_pdf",
-                            SqlDbType.Binary).Value = documentDto.Pdf;
+                            SqlDbType.VarBinary,
+                            -1).Value = documentDto.Pdf;
                         command.Parameters.AddWithValue("@doc_category", documentDto.Category);
                         command.Parameters.AddWithValue("@doc_flag", documentDto.Flag);
                         command.Parameters.AddWithValue("@doc_tax_year", documentDto.TaxYear);
-                        command.Parameters.AddWithValue(
+                        command.Parameters.Add(
                             "@doc_text_annotations",
-                            documentDto.TextAnnotations);
-                        command.Parameters.AddWithValue("@doc_text", documentDto.Text);
+                            SqlDbType.NVarChar,
+                            -1).Value = documentDto.TextAnnotations;
+                        command.Parameters.Add(
+                            "@doc_text",
+                            SqlDbType.NVarChar,
+                            -1).Value = documentDto.Text;
                         command.ExecuteNonQuery();
                     }
                 }
@@ -700,13 +708,17 @@ namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
                         if (!updatePdf)
                         {
                             command.Parameters.AddWithValue("@doc_added", documentDto.Added);
-                            command.Parameters.AddWithValue("@doc_notes", documentDto.Notes);
+                            command.Parameters.Add(
+                                "@doc_notes",
+                                SqlDbType.NVarChar,
+                                -1).Value = documentDto.Notes;
                         }
                         else
                         {
-                            command.Parameters.AddWithValue(
+                            command.Parameters.Add(
                                 "@doc_pdf",
-                                SqlDbType.Binary).Value = documentDto.Pdf;
+                                SqlDbType.VarBinary,
+                                -1).Value = documentDto.Pdf;
                         }
 
                         command.Parameters.AddWithValue("@doc_category", documentDto.Category);
@@ -719,12 +731,16 @@ namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
                         }
                         else
                         {
-                            command.Parameters.AddWithValue(
+                            command.Parameters.Add(
                                 "@doc_text_annotations",
-                                documentDto.TextAnnotations);
+                                SqlDbType.NVarChar,
+                                -1).Value = documentDto.TextAnnotations;
                         }
 
-                        command.Parameters.AddWithValue("@doc_text", documentDto.Text);
+                        command.Parameters.Add(
+                            "@doc_text",
+                            SqlDbType.NVarChar,
+                            -1).Value = documentDto.Text;
                         command.Parameters.AddWithValue("@doc_id", documentDto.Id);
                         command.ExecuteNonQuery();
                     }
