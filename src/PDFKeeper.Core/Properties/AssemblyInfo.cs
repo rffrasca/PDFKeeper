@@ -1,4 +1,4 @@
-﻿// ****************************************************************************
+// ****************************************************************************
 // * PDFKeeper -- Open Source PDF Document Management
 // * Copyright (C) 2009-2026 Robert F. Frasca
 // *
@@ -31,7 +31,7 @@ using System;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Robert F. Frasca")]
 [assembly: AssemblyProduct("PDFKeeper")]
-[assembly: AssemblyCopyright("Copyright © 2009-2026 Robert F. Frasca")]
+[assembly: AssemblyCopyright("Copyright � 2009-2026 Robert F. Frasca")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -50,8 +50,8 @@ using System;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("12.0.1.0")]
-[assembly: AssemblyFileVersion("12.0.1.0")]
+[assembly: AssemblyVersion("12.1.0.0")]
+[assembly: AssemblyFileVersion("12.1.0.0")]
 [assembly: NeutralResourcesLanguage("en-US")]
 
 [assembly: CLSCompliant(true)]
