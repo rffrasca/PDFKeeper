@@ -121,29 +121,29 @@
 					  Name="THIRD-PARTY-NOTICES.txt"
 					  Source="..\..\..\..\..\THIRD-PARTY-NOTICES.txt" />
 		    </Component>
-			<Component Id="ClearHideAllDocumentsPolicy.reg"
+			<Component Id="ClearDisableAllDocumentsListingPolicy.reg"
 					  Guid="3ee0a57f-49a5-41c2-8e8a-760ab3e55e12">
-				<File Id="ClearHideAllDocumentsPolicy.reg"
-					  Name="ClearHideAllDocumentsPolicy.reg"
-					  Source="..\..\..\..\Config\ClearHideAllDocumentsPolicy.reg" />
+				<File Id="ClearDisableAllDocumentsListingPolicy.reg"
+					  Name="ClearDisableAllDocumentsListingPolicy.reg"
+					  Source="..\..\..\..\Config\ClearDisableAllDocumentsListingPolicy.reg" />
 			</Component>
-			<Component Id="SetHideAllDocumentsPolicy.reg"
+			<Component Id="SetDisableAllDocumentsListingPolicy.reg"
 					   Guid="6127b400-4ac1-4a1e-83ae-5947215b4c57">
-				<File Id="SetHideAllDocumentsPolicy.reg"
-					  Name="SetHideAllDocumentsPolicy.reg"
-					  Source="..\..\..\..\Config\SetHideAllDocumentsPolicy.reg" />
+				<File Id="SetDisableAllDocumentsListingPolicy.reg"
+					  Name="SetDisableAllDocumentsListingPolicy.reg"
+					  Source="..\..\..\..\Config\SetDisableAllDocumentsListingPolicy.reg" />
 			</Component>
-			<Component Id="ClearBlockingUploadPolicy.reg"
+			<Component Id="ClearBlockUIDuringUploadPolicy.reg"
 					   Guid="54152E9B-6815-4EA0-8457-520EA8F52745">
-				<File Id="ClearBlockingUploadPolicy.reg"
-					  Name="ClearBlockingUploadPolicy.reg"
-					  Source="..\..\..\..\Config\ClearBlockingUploadPolicy.reg" />
+				<File Id="ClearBlockUIDuringUploadPolicy.reg"
+					  Name="ClearBlockUIDuringUploadPolicy.reg"
+					  Source="..\..\..\..\Config\ClearBlockUIDuringUploadPolicy.reg" />
 			</Component>
-			<Component Id="SetBlockingUploadPolicy.reg"
+			<Component Id="SetBlockUIDuringUploadPolicy.reg"
 					   Guid="7B32C222-D0A9-4D7B-865F-FA492E678682">
-				<File Id="SetBlockingUploadPolicy.reg"
-					  Name="SetBlockingUploadPolicy.reg"
-					  Source="..\..\..\..\Config\SetBlockingUploadPolicy.reg" />
+				<File Id="SetBlockUIDuringUploadPolicy.reg"
+					  Name="SetBlockUIDuringUploadPolicy.reg"
+					  Source="..\..\..\..\Config\SetBlockUIDuringUploadPolicy.reg" />
 			</Component>
 			<Component Id="AutoUpdater.NET.dll"
 					   Guid="934e759b-4d49-43d0-b49c-bfa2896192c5">
