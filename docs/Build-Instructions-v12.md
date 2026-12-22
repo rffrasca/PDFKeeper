@@ -12,6 +12,8 @@ Download the source code for a v12 release from [here](https://github.com/rffras
 
 ## Download and Extract Third-Party Components
 
+NOTE: Ghostscript for Windows (64 bit) is only required for PDFKeeper 12.0.0 and 12.0.1.
+
 * Ghostscript for Windows (64 bit) - https://www.ghostscript.com/download/gsdnld.html
 
   After downloading, extract gswin64c.exe and gsdll64.dll from the Ghostscript installer into the vendor folder in the PDFKeeper solution using the following instructions:
@@ -41,5 +43,5 @@ Download the source code for a v12 release from [here](https://github.com/rffras
 4. Open "PDFKeeper.sln" with Visual Studio.
 5. Set configuration to Release, and then Build the Solution.
 
-   After a successful build, "PDFKeeper-12.0.x.msi" will exist in "PDFKeeper\\src\\PDFKeeper.Setup\\bin\\x64\\Release".
+   After a successful build, "PDFKeeper-12.x.x.msi" will exist in "PDFKeeper\\src\\PDFKeeper.Setup\\bin\\x64\\Release".
 
