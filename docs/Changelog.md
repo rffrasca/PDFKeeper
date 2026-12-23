@@ -1,6 +1,31 @@
 # PDFKeeper Changelog
 All notable changes to PDFKeeper are documented in this file.
 
+## v12.1.0 - 2026-12-23
+- This is a minor release.
+- Source code is available [here](https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.0).
+- Binary release is available [here](https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.0).
+### Changed
+* Improved responsiveness by polling every 10 seconds when the document list updates, scaling back to 60 seconds in 10-second increments when idle. [#103](https://github.com/rffrasca/PDFKeeper/issues/103)
+* Migrated TIFF and preview image generation to WinRT and enhanced preview caching. [#108](https://github.com/rffrasca/PDFKeeper/issues/108)
+* Updated itext to 9.8.2.
+* Updated itext.bouncy-castle-adapter to 9.8.2.
+* Updated itext.font-asian to 9.8.2.
+* Updated Microsoft.Extensions.Caching.Memory to 11.0.1.
+* Updated Microsoft.Extensions.DependencyInjection to 11.0.1.
+* Updated MySql.Data to 26.10.0.
+* Updated SoftCircuits.FullTextSearchQuery to 2.4.0.
+* Removed Microsoft.Data.SqlClient; using built-in System.Data.SqlClient for SQL Server [#115](https://github.com/rffrasca/PDFKeeper/issues/115)
+### Fixed
+* Fixed saving of extracted text and annotations in Oracle to ensure they are stored in the correct data type when inserting or updating documents. [#110](https://github.com/rffrasca/PDFKeeper/issues/110) [#111](https://github.com/rffrasca/PDFKeeper/issues/111)
+* Fixed saving of notes and extracted text and annotations in MySQL to ensure they are stored in the correct data type when inserting or updating documents. [#112](https://github.com/rffrasca/PDFKeeper/issues/112)
+* Fixed saving of PDF content, notes, and extracted text and annotations in SQL Server to ensure they are stored in the correct data type when inserting or updating documents. [#113](https://github.com/rffrasca/PDFKeeper/issues/113)
+* Fixed extracted PDF text to be in proper page order for PDFs with 10 or more pages. [#114](https://github.com/rffrasca/PDFKeeper/issues/114)
+### Changed (Development)
+* Migrated PDFKeeper to Clean Architecture with full Dependency Injection. [#104](https://github.com/rffrasca/PDFKeeper/issues/104)
+* Updated Microsoft.CodeAnalysis.NetAnalyzers to 11.0.101.
+* Updated WixToolset.Netfx.wixext to 7.0.1.
+
 ## v12.0.1 - 2026-05-25
 - This is a maintenance release.
 - Source code is available [here](https://github.com/rffrasca/PDFKeeper/releases/tag/v12.0.1).
