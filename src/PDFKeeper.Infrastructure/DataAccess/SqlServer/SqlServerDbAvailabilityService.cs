@@ -93,6 +93,11 @@ namespace PDFKeeper.Infrastructure.DataAccess.SqlServer
                 SqlServerDbConnectionFactory.ClearCredential();
                 throw;
             }
+            catch (SqlException ex)
+            {
+                SqlServerDbConnectionFactory.ClearCredential();
+                throw new DatabaseException(ex.Message);
+            }
 
             if (!dbSessionManager.SelectGranted)
             {

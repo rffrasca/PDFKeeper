@@ -104,6 +104,10 @@ namespace PDFKeeper.Infrastructure.DataAccess.MySql
             {
                 throw;
             }
+            catch (MySqlException ex)
+            {
+                throw new DatabaseException(ex.Message);
+            }
 
             if (!dbSessionManager.SelectGranted)
             {

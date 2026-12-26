@@ -102,6 +102,11 @@ namespace PDFKeeper.Infrastructure.DataAccess.Oracle
                 OracleDbConnectionFactory.ClearCredential();
                 throw;
             }
+            catch (OracleException ex)
+            {
+                OracleDbConnectionFactory.ClearCredential();
+                throw new DatabaseException(ex.Message);
+            }
 
             if (!dbSessionManager.SelectGranted)
             {
