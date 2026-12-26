@@ -48,8 +48,9 @@ namespace PDFKeeper.WinForms.Views.Services
         {
             using (var dialog = serviceProvider.GetRequiredService<AddPdfForm>())
             {
+                var mainForm = (MainForm)Application.OpenForms[0];
                 dialog.Initialize(arg, documentDto);
-                dialog.ShowDialog(NativeWindow.FromHandle(Form.ActiveForm.Handle));
+                dialog.ShowDialog(NativeWindow.FromHandle(mainForm.Handle));
             }
 
             return null;
