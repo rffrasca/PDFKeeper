@@ -5,6 +5,8 @@
     <AcceptEula>wix7</AcceptEula>
     <CompilerAdditionalOptions>
     </CompilerAdditionalOptions>
+    <SuppressSpecificWarnings>
+    </SuppressSpecificWarnings>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
     <DefineConstants>Debug</DefineConstants>
@@ -12,8 +14,7 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
     <SuppressPdbOutput>True</SuppressPdbOutput>
     <SuppressValidation>false</SuppressValidation>
-    <SuppressIces>
-    </SuppressIces>
+    <SuppressIces>ICE60</SuppressIces>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="WixToolset.Netfx.wixext" Version="7.0.1" />

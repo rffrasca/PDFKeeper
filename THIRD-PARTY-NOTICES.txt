@@ -161,6 +161,12 @@ SoftCircuits.FullTextSearchQuery
     Copyright: Copyright © 2019-2026 SoftCircuits
     License: MIT License, full text can be found at https://github.com/SoftCircuits/FullTextSearchQuery/blob/master/License.txt
 
+SourceGear.sqlite3
+    https://www.nuget.org/packages/SourceGear.sqlite3/3.55.0
+    Authors: SourceGear
+    Copyright: Copyright 2014-2026 SourceGear, LLC
+    License: Public Domain, full text can be found at https://sqlite.org/copyright.html
+
 Sumatra PDF 3.5.2
     https://www.sumatrapdfreader.org/free-pdf-reader
     Authors: https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS
@@ -187,17 +193,11 @@ System.Configuration.ConfigurationManager
     Copyright: © Microsoft Corporation. All rights reserved.
     License: MIT License, full text can be found at https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
 
-System.Data.SQLite.Core
-    https://www.nuget.org/packages/System.Data.SQLite.Core/1.0.119
+System.Data.SQLite
+    https://www.nuget.org/packages/System.Data.SQLite/2.0.5
     Authors: SQLite
-    Copyright: Copyright © 2004-2008 Hipp, Wyrick & Company, Inc.
-    License: Public Domain, full text can be found at https://www.sqlite.org/copyright.html
-
-Stub.System.Data.SQLite.Core.NetFramework
-    https://www.nuget.org/packages/Stub.System.Data.SQLite.Core.NetFramework/1.0.119
-    Authors: SQLite
-    Copyright: Copyright © 2004-2008 Hipp, Wyrick & Company, Inc.
-    License: Public Domain, full text can be found at https://www.sqlite.org/copyright.html
+    Copyright: Public Domain
+    License: Public Domain, full text can be found at https://system.data.sqlite.org/home/doc/trunk/www/copyright.wiki
 
 System.Diagnostics.DiagnosticSource
     https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/11.0.1

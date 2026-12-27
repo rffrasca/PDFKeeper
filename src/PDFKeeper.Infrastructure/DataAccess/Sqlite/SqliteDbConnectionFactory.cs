@@ -58,8 +58,6 @@ namespace PDFKeeper.Infrastructure.DataAccess.Sqlite
             {
                 connection = new SQLiteConnection(connectionStringBuilder.ConnectionString);
                 connection.Open();
-                connection.EnableExtensions(true);
-                connection.LoadExtension("SQLite.Interop.dll", "sqlite3_fts5_init");
                 return connection;
             }
             catch (SQLiteException ex)

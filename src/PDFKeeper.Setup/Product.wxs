@@ -175,6 +175,12 @@
 					  Name="ConnectionSettingManager.cmd"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)ConnectionSettingManager.cmd" />
 			</Component>
+			<Component Id="e_sqlite3.dll"
+					   Guid="20A62898-A998-4E2A-8D07-7D50E50CACF4">
+				<File Id="e_sqlite3.dll"
+					  Name="e_sqlite3.dll"
+					  Source="$(var.PDFKeeper.WinForms_TargetDir)e_sqlite3.dll" />
+			</Component>
 			<Component Id="FullTextSearchQuery.dll"
 					   Guid="7f77d3a6-fd86-4b78-a86b-bbf2611e3456">
 				<File Id="FullTextSearchQuery.dll"
@@ -379,12 +385,6 @@
 					  Name="PDFKeeper.ico"
 					  Source="$(var.PDFKeeper.WinForms_TargetDir)PDFKeeper.ico" />
             </Component>
-			<Component Id="SQLite.Interop.dll"
-					   Guid="be550a2c-6467-441c-bdd9-e5d1bc9a45e1">
-				<File Id="SQLite.Interop.dll"
-					  Name="SQLite.Interop.dll"
-					  Source="$(var.PDFKeeper.WinForms_TargetDir)x64\SQLite.Interop.dll" />
-			</Component>
 			<Component Id="SqlServerDatabaseSetup.sql"
 					   Guid="968e673d-1c1d-4d75-8329-21a944820264">
 				<File Id="SqlServerDatabaseSetup.sql"
