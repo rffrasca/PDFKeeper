@@ -20,11 +20,10 @@
 
 using System;
 using System.ComponentModel;
-using Vip.ComboBox;
 
 namespace PDFKeeper.WinForms.Components
 {
-    internal partial class CustomComboBox : ComboBoxVip
+    internal partial class CustomComboBox : SuggestionComboBox
     {
         public CustomComboBox()
         {

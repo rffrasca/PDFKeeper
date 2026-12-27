@@ -18,11 +18,9 @@
 // * with PDFKeeper. If not, see <https://www.gnu.org/licenses/>.
 // *****************************************************************************
 
-using Vip.ComboBox;
-
 namespace PDFKeeper.WinForms.Components
 {
-    partial class CustomComboBox : ComboBoxVip
+    partial class CustomComboBox : SuggestionComboBox
     {
         /// <summary>
         /// Required designer variable.
