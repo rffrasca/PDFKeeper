@@ -119,6 +119,7 @@ namespace PDFKeeper.WinForms.Views
         private void FindDocumentsForm_Load(object sender, EventArgs e)
         {
             viewModel.ApplyFindDocumentsParamObjectCommand.Execute(null);
+            viewModel.GetSearchTermHistoryCommand.Execute(null);
         }
 
         private void RadioButton_Click(object sender, EventArgs e)
