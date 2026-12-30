@@ -915,8 +915,8 @@ namespace PDFKeeper.WinForms.Views
             {
                 startupAction = StartupAction.FindFlaggedDocuments;
             }
-            else if (Settings.Default.ShowAllDocumentsOnStartup &&
-                dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
+            else if (Settings.Default.ShowAllDocumentsOnStartup
+                && dbSessionManager.IsLocalDatabase)
             {
                 startupAction = StartupAction.ShowAllDocuments;
             }

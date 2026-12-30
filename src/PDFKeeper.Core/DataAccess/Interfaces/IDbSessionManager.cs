@@ -36,10 +36,16 @@ namespace PDFKeeper.Core.DataAccess.Interfaces
         DbProviderType DbProvider { get; set; }
 
         /// <summary>
+        /// Gets a value indicating whether the current database session uses a
+        /// local SQLite database.
+        /// </summary>
+        bool IsLocalDatabase { get; }
+
+        /// <summary>
         /// Gets or sets the database user name used for the current database session.
         /// <para>
         /// On a get, <see cref="Environment.UserName"/> will be returned when
-        /// <see cref="DbProvider"/> is <see cref="DbProviderType.Sqlite"/>.
+        /// <see cref="IsLocalDatabase"/> is <see langword="true"/>.
         /// </para>
         /// </summary>
         string UserName { get; set; }
@@ -48,8 +54,8 @@ namespace PDFKeeper.Core.DataAccess.Interfaces
         /// Gets or sets the database password <see cref="SecureString"/> used for the current
         /// database session.
         /// <para>
-        /// On a get, <see langword="null"/> will be returned when <see cref="DbProvider"/> is
-        /// <see cref="DbProviderType.Sqlite"/>.
+        /// On a get, <see langword="null"/> will be returned when <see cref="IsLocalDatabase"/> is
+        /// <see langword="true"/>.
         /// </para>
         /// </summary>
         SecureString Password { get; set; }
@@ -57,8 +63,8 @@ namespace PDFKeeper.Core.DataAccess.Interfaces
         /// <summary>
         /// Gets or sets the database data source used for the current database session.
         /// <para>
-        /// On a get, <see langword="null"/> will be returned when <see cref="DbProvider"/> is
-        /// <see cref="DbProviderType.Sqlite"/>.
+        /// On a get, <see langword="null"/> will be returned when <see cref="IsLocalDatabase"/> is
+        /// <see langword="true"/>.
         /// </para>
         /// </summary>
         string DataSource { get; set; }
@@ -66,8 +72,8 @@ namespace PDFKeeper.Core.DataAccess.Interfaces
         /// <summary>
         /// Gets or sets the database schema name used for the current database session.
         /// <para>
-        /// On a get, <see langword="null"/> will be returned when <see cref="DbProvider"/> is
-        /// <see cref="DbProviderType.Sqlite"/>.
+        /// On a get, <see langword="null"/> will be returned when <see cref="IsLocalDatabase"/> is
+        /// <see langword="true"/>.
         /// </para>
         /// </summary>
         string SchemaName { get; set; }

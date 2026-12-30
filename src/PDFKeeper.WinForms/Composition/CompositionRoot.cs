@@ -130,6 +130,7 @@ namespace PDFKeeper.WinForms.Composition
             serviceCollection.AddSingleton<
                 ILocalDbMaintenanceService, SqliteDbMaintenanceService>();
             serviceCollection.AddSingleton<IMessageBoxService, MessageBoxService>();
+            serviceCollection.AddSingleton<INetworkState, NetworkState>();
             serviceCollection.AddSingleton<IObjectCloner, ObjectCloner>();
             serviceCollection.AddSingleton<IOneDriveService, OneDriveService>();
             serviceCollection.AddSingleton<IPdfAnnotationService, PdfAnnotationService>();

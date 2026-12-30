@@ -78,6 +78,7 @@ namespace PDFKeeper.Core.ViewModels
         private readonly ILocalDbMaintenanceService localDbMaintenanceService;
         private readonly ILocalDbPathManager localDbPathManager;
         private readonly IMessageBoxService messageBoxService;
+        private readonly INetworkState networkState;
         private readonly IPdfAttachmentService pdfAttachmentService;
         private readonly IPdfFileCache pdfFileCache;
         private readonly IPdfPreviewService pdfPreviewService;
@@ -238,6 +239,9 @@ namespace PDFKeeper.Core.ViewModels
         /// <param name="messageBoxService">
         /// The <see cref="IMessageBoxService"/> instance.
         /// </param>
+        /// <param name="networkState">
+        /// The <see cref="INetworkState"/> instance.
+        /// </param>
         /// <param name="pdfAttachmentService">
         /// The <see cref="IPdfAttachmentService"/> instance.
         /// </param>
@@ -288,6 +292,7 @@ namespace PDFKeeper.Core.ViewModels
             ILocalDbMaintenanceService localDbMaintenanceService,
             ILocalDbPathManager localDbPathManager,
             IMessageBoxService messageBoxService,
+            INetworkState networkState,
             IPdfAttachmentService pdfAttachmentService,
             IPdfFileCache pdfFileCache,
             IPdfPreviewService pdfPreviewService,
@@ -316,6 +321,7 @@ namespace PDFKeeper.Core.ViewModels
             this.localDbMaintenanceService = localDbMaintenanceService;
             this.localDbPathManager = localDbPathManager;
             this.messageBoxService = messageBoxService;
+            this.networkState = networkState;
             this.pdfAttachmentService = pdfAttachmentService;
             this.pdfFileCache = pdfFileCache;
             this.pdfPreviewService = pdfPreviewService;
@@ -1980,13 +1986,13 @@ namespace PDFKeeper.Core.ViewModels
 
         /// <summary>
         /// Sets the view title text based on the application name and database full path name
-        /// when <see cref="IDbSessionManager.DbProvider"/> is <see cref="DbProviderType.Sqlite"/>.
+        /// when <see cref="IDbSessionManager.IsLocalDatabase"/> is <see langword="true"/>.
         /// </summary>
         private void SetViewTitleText()
         {
             var appName = applicationInfo.ProductName;
 
-            if (dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
+            if (dbSessionManager.IsLocalDatabase)
             {
                 var databaseName = localDbPathManager.GetLocalDbPath();
                 ViewTitleText = $"{appName} - {databaseName}";
@@ -3043,7 +3049,10 @@ namespace PDFKeeper.Core.ViewModels
                 }
                 catch (DatabaseException ex)
                 {
-                    messageBoxService.ShowMessage(ex.Message, true);
+                    if (!ShouldSuppressError())
+                    {
+                        messageBoxService.ShowMessage(ex.Message, true);
+                    }
                 }
 
                 OnCheckForFlaggedDocumentsFinished?.Invoke();
@@ -3120,13 +3129,13 @@ namespace PDFKeeper.Core.ViewModels
 
         /// <summary>
         /// Sets the <see cref="IDocumentListStateTracker.HasChanges"/> property to
-        /// <see langword="true"/> if <see cref="IDbSessionManager.DbProvider"/> is not
-        /// <see cref="DbProviderType.Sqlite"/>, and invokes the corresponding events to
-        /// indicate the start and finish of this operation.
+        /// <see langword="true"/> if <see cref="IDbSessionManager.IsLocalDatabase"/> is
+        /// <see langword="false"/>, and invokes the corresponding events to indicate the
+        /// start and finish of this operation.
         /// </summary>
         private void SetDocumentsListHasChanges()
         {
-            if (!dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
+            if (!dbSessionManager.IsLocalDatabase)
             {
                 OnSetDocumentsListHasChangesStarted?.Invoke();
                 documentListStateTracker.HasChanges = true;
@@ -3210,7 +3219,7 @@ namespace PDFKeeper.Core.ViewModels
             ViewSetPreviewPixelDensityMenuEnabled = false;
             ToolsUploadProfilesMenuEnabled = true;
             DocumentsEnabled = true;
-            FileDatabaseMenuVisible = dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite);
+            FileDatabaseMenuVisible = dbSessionManager.IsLocalDatabase;
             var documentRepository = documentRepositoryFactory.Create();
             SearchTermSnippetsVisible = documentRepository.HasSearchTermSnippets;
         }
@@ -3477,7 +3486,10 @@ namespace PDFKeeper.Core.ViewModels
                 }
                 catch (DatabaseException ex)
                 {
-                    messageBoxService.ShowMessage(ex.Message, true);
+                    if (!ShouldSuppressError())
+                    {
+                        messageBoxService.ShowMessage(ex.Message, true);
+                    }
                 }
                 finally
                 {
@@ -3704,7 +3716,18 @@ namespace PDFKeeper.Core.ViewModels
 
             return result;
         }
-        
+
+        /// <summary>
+        /// Determines whether the caller should suppress an error when
+        /// <see cref="IDbSessionManager.IsLocalDatabase"/> and
+        /// <see cref="INetworkState.IsNetworkAvailable"/> are both <see langword="false"/>.
+        /// </summary>
+        /// <returns>
+        /// <see langword="true"/> if the error should be suppressed, otherwise <see langword="false"/>.
+        /// </returns>
+        private bool ShouldSuppressError() => !dbSessionManager.IsLocalDatabase
+            && !networkState.IsNetworkAvailable;
+
         /// <summary>
         /// Waits for the upload to finish before allowing the view to close.
         /// </summary>

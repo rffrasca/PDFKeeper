@@ -160,6 +160,7 @@
     <Compile Include="SystemServices\Interfaces\IKeyedServiceResolver.cs" />
     <Compile Include="SystemServices\Interfaces\IOneDriveService.cs" />
     <Compile Include="SystemServices\Interfaces\IPinnedBytes.cs" />
+    <Compile Include="SystemServices\Interfaces\INetworkState.cs" />
     <Compile Include="SystemServices\Interfaces\IProcessService.cs" />
     <Compile Include="SystemServices\Interfaces\ISecureDataService.cs" />
     <Compile Include="SystemServices\Interfaces\IVirtualKeyService.cs" />

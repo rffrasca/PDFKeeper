@@ -53,7 +53,7 @@ namespace PDFKeeper.WinForms.Dialogs
             this.aliasService = aliasService;
             HelpProvider.HelpNamespace = helpFileResolver.GetHelpFilePath();
 
-            if (!dbSessionManager.DbProvider.Equals(DbProviderType.Sqlite))
+            if (!dbSessionManager.IsLocalDatabase)
             {
                 ShowAllDocumentsOnStartupCheckBox.Visible = false;
                 CompactDatabaseAfterDeletingSelectedDocumentsCheckBox.Visible = false;

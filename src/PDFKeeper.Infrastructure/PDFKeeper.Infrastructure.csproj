@@ -151,6 +151,7 @@
     <Compile Include="SystemServices\KeyedServiceResolver.cs" />
     <Compile Include="SystemServices\OneDriveService.cs" />
     <Compile Include="SystemServices\PinnedBytes.cs" />
+    <Compile Include="SystemServices\NetworkState.cs" />
     <Compile Include="SystemServices\ProcessService.cs" />
     <Compile Include="SystemServices\SecureDataService.cs" />
     <Compile Include="SystemServices\VirtualKeyService.cs" />

@@ -65,12 +65,14 @@ namespace PDFKeeper.Infrastructure.DataAccess
                 OnDbProviderChanged();
             }
         }
-        
+
+        public bool IsLocalDatabase => DbProvider.Equals(DbProviderType.Sqlite);
+
         public string UserName
         {
             get
             {
-                if (DbProvider.Equals(DbProviderType.Sqlite))
+                if (IsLocalDatabase)
                 {
                     return Environment.UserName;
                 }
@@ -86,7 +88,7 @@ namespace PDFKeeper.Infrastructure.DataAccess
         {
             get
             {
-                if (DbProvider.Equals(DbProviderType.Sqlite))
+                if (IsLocalDatabase)
                 {
                     return null;
                 }
@@ -110,7 +112,7 @@ namespace PDFKeeper.Infrastructure.DataAccess
         {
             get
             {
-                if (DbProvider.Equals(DbProviderType.Sqlite))
+                if (IsLocalDatabase)
                 {
                     return null;
                 }
@@ -126,7 +128,7 @@ namespace PDFKeeper.Infrastructure.DataAccess
         {
             get
             {
-                if (DbProvider.Equals(DbProviderType.Sqlite))
+                if (IsLocalDatabase)
                 {
                     return null;
                 }
