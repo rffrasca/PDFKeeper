@@ -34,6 +34,8 @@ namespace PDFKeeper.WinForms.Components
         private Font boldFont;
         private string currentQuery = string.Empty;
         private bool updating;
+        private bool userNavigatedList;
+        private readonly int DropdownVerticalPadding = 0; // Adjust for desired line spacing
 
         public SuggestionComboBox()
         {
@@ -91,17 +93,29 @@ namespace PDFKeeper.WinForms.Components
             base.OnDropDown(e);
         }
 
+        protected override void OnFontChanged(EventArgs e)
+        {
+            base.OnFontChanged(e);
+
+            if (list != null)
+            {
+                SyncListFont();
+            }
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             if (popup.Visible)
             {
                 if (e.KeyCode == Keys.Down)
                 {
+                    userNavigatedList = true;
                     list.SelectedIndex = Clamp(list.SelectedIndex + 1, 0, list.Items.Count - 1);
                     e.Handled = true;
                 }
                 else if (e.KeyCode == Keys.Up)
                 {
+                    userNavigatedList = true;
                     list.SelectedIndex = Clamp(list.SelectedIndex - 1, 0, list.Items.Count - 1);
                     e.Handled = true;
                 }
@@ -169,10 +183,13 @@ namespace PDFKeeper.WinForms.Components
                     {
                         list.Font = Font;
                         var width = Math.Max(Width, DropDownWidth);
-                        var rowHeight = Math.Max(list.ItemHeight, Font.Height + 4);
-                        var height = Math.Min(220, (list.Items.Count * rowHeight) + 4);
-                        list.Size = new Size(width, height);
-                        popup.Items[0].Size = new Size(width, height);
+                        var maxVisibleRows = Math.Max(1, 220 / list.ItemHeight);
+                        var visibleRows = Math.Min(list.Items.Count, maxVisibleRows);
+                        var listHeight = visibleRows * list.ItemHeight;
+                        list.Size = new Size(width, listHeight);
+                        popup.Items[0].Size = new Size(width, listHeight);
+                        popup.Size = popup.GetPreferredSize(Size.Empty);
+                        userNavigatedList = false;
                         list.SelectedIndex = 0;
                         popup.Show(PointToScreen(new Point(0, Height)));
                     }
@@ -184,7 +201,14 @@ namespace PDFKeeper.WinForms.Components
         {
             if (popup.Visible && (keyData & Keys.KeyCode) == Keys.Tab)
             {
-                Commit();
+                if (userNavigatedList)
+                {
+                    Commit();
+                }
+                else
+                {
+                    HidePopup();
+                }
             }
 
             return base.ProcessCmdKey(ref msg, keyData);
@@ -356,6 +380,10 @@ namespace PDFKeeper.WinForms.Components
             var oldBold = boldFont;
             boldFont = new Font(Font, FontStyle.Bold);
             oldBold?.Dispose();
+            var textHeight = Math.Max(
+                TextRenderer.MeasureText("Ag", Font).Height,
+                Math.Max(Font.Height, boldFont.Height));
+            list.ItemHeight = textHeight + DropdownVerticalPadding;
         }
 
         /// <summary>
