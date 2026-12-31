@@ -1,6 +1,19 @@
 # PDFKeeper Changelog
 All notable changes to PDFKeeper are documented in this file.
 
+## v12.1.1 - 2026-12-31
+- This is a maintenance release.
+- Source code is available [here](https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.1).
+- Binary release is available [here](https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.1).
+### Changed
+* Migrated System.Data.SQLite to 2.0.5. [#116](https://github.com/rffrasca/PDFKeeper/issues/116)
+* Replaced Vip.ComboBox with homegrown suggestion ComboBox. [#117](https://github.com/rffrasca/PDFKeeper/issues/117)
+### Fixed
+* Fixed IServerDbAvailabilityService.VerifyConnection() to throw DatabaseException instead of provider-specific exceptions across all implementations. [#118](https://github.com/rffrasca/PDFKeeper/issues/118)
+* Fixed PDF drag-and-drop onto the Main Form now opens Add PDF Form for files outside Desktop. [#119](https://github.com/rffrasca/PDFKeeper/issues/119)
+* Fixed search-term history drop-down not updating on Find Documents form load. [#121](https://github.com/rffrasca/PDFKeeper/issues/121)
+* Fixed database connection failure dialogs from appearing when PDFKeeper remains open during reduced power states. [#122](https://github.com/rffrasca/PDFKeeper/issues/122)
+
 ## v12.1.0 - 2026-12-23
 - This is a minor release.
 - Source code is available [here](https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.0).
