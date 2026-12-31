@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <item>
-    <version>12.1.0.0</version>
-    <url>https://github.com/rffrasca/PDFKeeper/releases/download/v12.1.0/PDFKeeper-12.1.0.msi</url>
-    <changelog>https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.0</changelog>
+    <version>12.1.1.0</version>
+    <url>https://github.com/rffrasca/PDFKeeper/releases/download/v12.1.1/PDFKeeper-12.1.1.msi</url>
+    <changelog>https://github.com/rffrasca/PDFKeeper/releases/tag/v12.1.1</changelog>
     <mandatory>false</mandatory>
-    <checksum algorithm="SHA1">5BA95D280B828AF3A0A6406B35068D0063A60E8F</checksum>
+    <checksum algorithm="SHA1">69E04CD83237A23DE8D39AE92FB0AC5BE163E0D8</checksum>
 </item>
